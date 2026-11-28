@@ -24,7 +24,7 @@ namespace Kudurescue.Core
         /// <summary>The languages on offer: the code, and the name in the language itself.</summary>
         public static readonly (string Code, string Name)[] All =
         {
-            ("en", "English"), ("ml", "മലയാളം"), ("hi", "हिन्दी"), ("es", "Español"), ("fr", "Français"), ("ar", "العربية")
+            ("en", "English"), ("ml", "മലയാളം"), ("hi", "हिन्दी"), ("es", "Español"), ("fr", "Français"), ("ar", "العربية"), ("de", "Deutsch"), ("ta", "தமிழ்")
         };
 
         /// <summary>

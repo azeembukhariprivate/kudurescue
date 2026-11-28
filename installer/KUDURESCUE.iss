@@ -3,7 +3,7 @@
 ; (Scanning a drive does: KUDURESCUE asks Windows for them when a scan starts.)
 
 #ifndef MyAppVersion
-  #define MyAppVersion "1.5.1"
+  #define MyAppVersion "1.6.0"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\out\KUDURESCUE"

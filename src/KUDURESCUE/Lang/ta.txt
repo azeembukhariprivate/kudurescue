@@ -1,0 +1,395 @@
+Something went wrong:\n\n{0}	ஏதோ தவறு நடந்துவிட்டது:\n\n{0}
+Azeem Bukhari	Azeem Bukhari
+less than a second	ஒரு வினாடிக்கும் குறைவு
+{0} h {1} min	{0} ம {1} நிமி
+{0} min {1} s	{0} நிமி {1} வி
+RIFF	RIFF
+OTTO	OTTO
+!BDN	!BDN
+ftyp	ftyp
+.dng	.dng
+.nef	.nef
+.arw	.arw
+.tif	.tif
+.doc	.doc
+Workbook	Workbook
+Book	Book
+.xls	.xls
+PowerPoint Document	PowerPoint Document
+.ppt	.ppt
+.ole	.ole
+.avi	.avi
+.wav	.wav
+.webp	.webp
+.webm	.webm
+.mkv	.mkv
+.opus	.opus
+.ogg	.ogg
+.dll	.dll
+.exe	.exe
+the whole drive	முழு இயக்ககம்
+free space on {0}	{0}-இல் காலியிடம்
+Searched	தேடப்பட்டது
+Found by its contents; its name, folder and dates weren't kept.	உள்ளடக்கத்தால் கண்டுபிடிக்கப்பட்டது; அதன் பெயர், கோப்புறை, தேதிகள் வைக்கப்படவில்லை.
+Found by its contents; where it ends had to be guessed, so it may include extra data at the end.	உள்ளடக்கத்தால் கண்டுபிடிக்கப்பட்டது; எங்கே முடிகிறது என்று ஊகிக்க வேண்டியிருந்தது, எனவே இறுதியில் கூடுதல் தரவு இருக்கலாம்.
+Photo	புகைப்படம்
+Video	வீடியோ
+Document	ஆவணம்
+Audio	ஒலி
+Archive	காப்பகம்
+Email	மின்னஞ்சல்
+Design	வடிவமைப்பு
+Data	தரவு
+Program	நிரல்
+File	கோப்பு
+Read past the end of {0}.	{0}-இன் முடிவைத் தாண்டிப் படிக்கப்பட்டது.
+Unexpected end of {0}.	{0} எதிர்பாராமல் முடிந்தது.
+Reading a drive directly needs administrator rights.	இயக்ககத்தை நேரடியாகப் படிக்க நிர்வாகி உரிமைகள் தேவை.
+Drive {0}: can't be opened: {1}	இயக்ககம் {0}: திறக்க முடியவில்லை: {1}
+Drive {0}:	இயக்ககம் {0}:
+Not a drive letter: {0}	இயக்கக எழுத்து அல்ல: {0}
+Can't move to byte {0} on {1}: {2}	{1}-இல் பைட் {0}-க்குச் செல்ல முடியவில்லை: {2}
+Can't read byte {0} on {1}: {2}	{1}-இல் பைட் {0}-ஐப் படிக்க முடியவில்லை: {2}
+Internal SSD	உள் SSD
+Internal hard drive	உள் வன்தட்டு
+USB drive	USB இயக்ககம்
+Memory card	நினைவக அட்டை
+Virtual drive	மெய்நிகர் இயக்ககம்
+Drive	இயக்ககம்
+Not ready	தயாராக இல்லை
+Locked or not ready	பூட்டப்பட்டது அல்லது தயாராக இல்லை
+This drive isn't formatted as exFAT.	இந்த இயக்ககம் exFAT ஆக வடிவமைக்கப்படவில்லை.
+The exFAT boot sector is damaged.	exFAT boot sector சேதமடைந்துள்ளது.
+Folders	கோப்புறைகள்
+This file was stored in pieces and the map of them is gone; it's read from consecutive clusters, so parts may be wrong.	இந்தக் கோப்பு துண்டுகளாகச் சேமிக்கப்பட்டது, அவற்றின் வரைபடம் காணவில்லை; தொடர்ச்சியான cluster-களிலிருந்து படிக்கப்படுகிறது, எனவே சில பகுதிகள் தவறாக இருக்கலாம்.
+This drive isn't formatted as FAT.	இந்த இயக்ககம் FAT ஆக வடிவமைக்கப்படவில்லை.
+The FAT boot sector is damaged.	FAT boot sector சேதமடைந்துள்ளது.
+Windows only kept part of where this file starts; KUDURESCUE worked out the rest.	இந்தக் கோப்பு எங்கே தொடங்குகிறது என்பதில் ஒரு பகுதியை மட்டுமே Windows வைத்திருந்தது; மீதியை KUDURESCUE கணக்கிட்டது.
+On FAT drives the file is read from consecutive clusters; if it was stored in pieces, parts may be wrong.	FAT இயக்ககங்களில் கோப்பு தொடர்ச்சியான cluster-களிலிருந்து படிக்கப்படுகிறது; அது துண்டுகளாகச் சேமிக்கப்பட்டிருந்தால் சில பகுதிகள் தவறாக இருக்கலாம்.
+The first letter of its name was lost when it was deleted.	நீக்கப்பட்டபோது அதன் பெயரின் முதல் எழுத்து தொலைந்தது.
+Folder · {0}	கோப்புறை · {0}
+Folder	கோப்புறை
+ok	ok
+warn	warn
+bad	bad
+jpg jpeg jpe jfif png gif bmp tif tiff webp heic heif avif ico raw cr2 cr3 crw nef nrw arw srf sr2 orf rw2 raf dng pef srw x3f 3fr erf kdc mrw psb	jpg jpeg jpe jfif png gif bmp tif tiff webp heic heif avif ico raw cr2 cr3 crw nef nrw arw srf sr2 orf rw2 raf dng pef srw x3f 3fr erf kdc mrw psb
+mp4 m4v mov avi mkv wmv flv webm mpg mpeg m2ts mts ts 3gp 3g2 vob ogv mxf divx	mp4 m4v mov avi mkv wmv flv webm mpg mpeg m2ts mts ts 3gp 3g2 vob ogv mxf divx
+pdf doc docx docm dot dotx xls xlsx xlsm xlsb xlt xltx ppt pptx pptm pps ppsx odt ods odp odg rtf txt md pages numbers key wps wpd xps oxps one	pdf doc docx docm dot dotx xls xlsx xlsm xlsb xlt xltx ppt pptx pptm pps ppsx odt ods odp odg rtf txt md pages numbers key wps wpd xps oxps one
+mp3 wav flac m4a aac ogg oga opus wma aif aiff alac mid midi amr ape	mp3 wav flac m4a aac ogg oga opus wma aif aiff alac mid midi amr ape
+zip rar 7z tar gz tgz bz2 tbz2 xz txz zst cab arj lzh lha z	zip rar 7z tar gz tgz bz2 tbz2 xz txz zst cab arj lzh lha z
+pst ost eml msg mbox emlx vcf ics vcs	pst ost eml msg mbox emlx vcf ics vcs
+psd ai eps svg cdr indd idml dwg dxf sketch fig xd afdesign afphoto afpub skp blend fbx obj stl 3ds max c4d	psd ai eps svg cdr indd idml dwg dxf sketch fig xd afdesign afphoto afpub skp blend fbx obj stl 3ds max c4d
+epub mobi azw azw3 fb2 djvu csv tsv json xml yaml yml html htm sql sqlite sqlite3 db mdb accdb qbw qbb log ini cfg conf cs c cpp h hpp java py js ts jsx tsx php rb go rs swift kt vb ps1 bat cmd sh css scss ipynb	epub mobi azw azw3 fb2 djvu csv tsv json xml yaml yml html htm sql sqlite sqlite3 db mdb accdb qbw qbb log ini cfg conf cs c cpp h hpp java py js ts jsx tsx php rb go rs swift kt vb ps1 bat cmd sh css scss ipynb
+exe msi msix appx dll sys iso img vhd vhdx vmdk vdi ova qcow2 apk ttf otf woff woff2 jar	exe msi msix appx dll sys iso img vhd vhdx vmdk vdi ova qcow2 apk ttf otf woff woff2 jar
+Email & contacts	மின்னஞ்சலும் தொடர்புகளும்
+Data & code	தரவும் குறியீடும்
+Programs & disks	நிரல்களும் வட்டுகளும்
+Photos	புகைப்படங்கள்
+Videos	வீடியோக்கள்
+Documents	ஆவணங்கள்
+Music	இசை
+Archives	காப்பகங்கள்
+Other	பிற
+Excellent	மிகச் சிறப்பு
+Probably	பெரும்பாலும்
+Partial · {0}%	பகுதி · {0}%
+Overwritten	மேலெழுதப்பட்டது
+Encrypted	மறையாக்கப்பட்டது
+Excellent: it's still in the Recycle Bin	மிகச் சிறப்பு: இது இன்னும் மறுசுழற்சித் தொட்டியில் உள்ளது
+Excellent: it's kept in a Previous Versions snapshot	மிகச் சிறப்பு: இது முந்தைய பதிப்புகள் snapshot-இல் வைக்கப்பட்டுள்ளது
+Excellent: every part is still on the drive	மிகச் சிறப்பு: ஒவ்வொரு பகுதியும் இன்னும் இயக்ககத்தில் உள்ளது
+Probably: its data is free on the drive, but where it starts had to be worked out. Check the file after recovering it	பெரும்பாலும்: அதன் தரவு இயக்ககத்தில் பயன்படுத்தப்படாமல் உள்ளது, ஆனால் எங்கே தொடங்குகிறது என்று கணக்கிட வேண்டியிருந்தது. மீட்ட பிறகு கோப்பைச் சரிபார்க்கவும்
+Partial: {0}% is still on the drive; the rest has been reused by other files	பகுதி: {0}% இன்னும் இயக்ககத்தில் உள்ளது; மீதி மற்ற கோப்புகளால் மீண்டும் பயன்படுத்தப்பட்டுள்ளது
+Overwritten: other files now use this space	மேலெழுதப்பட்டது: இப்போது மற்ற கோப்புகள் இந்த இடத்தைப் பயன்படுத்துகின்றன
+Encrypted by Windows (EFS): it can't be recovered without the original user's key	Windows-ஆல் மறையாக்கப்பட்டது (EFS): மூலப் பயனரின் சாவி இல்லாமல் மீட்க முடியாது
+This isn't a VHD file.	இது VHD கோப்பு அல்ல.
+This is a differencing VHD; open its parent disk instead.	இது ஒரு differencing VHD; அதற்குப் பதிலாக அதன் parent வட்டைத் திறக்கவும்.
+This VHD type isn't supported.	இந்த VHD வகை ஆதரிக்கப்படவில்லை.
+The VHD's dynamic disk header is damaged.	VHD-இன் dynamic disk header சேதமடைந்துள்ளது.
+Unexpected end of the VHD file.	VHD கோப்பு எதிர்பாராமல் முடிந்தது.
+Partition {0} · {1} · {2}{3}	பகிர்வு {0} · {1} · {2}{3}
+Drive images (*.img; *.dd; *.raw; *.bin; *.vhd)	இயக்கக நகல் படங்கள் (*.img; *.dd; *.raw; *.bin; *.vhd)
+All files	அனைத்துக் கோப்புகளும்
+VHDX files aren't supported yet. Double-click the file to attach it in Windows, then scan its drive letter.	VHDX கோப்புகள் இன்னும் ஆதரிக்கப்படவில்லை. Windows-இல் இணைக்கக் கோப்பை இருமுறை கிளிக் செய்து, பின்னர் அதன் இயக்கக எழுத்தை ஸ்கேன் செய்யவும்.
+EFI PART	EFI PART
+Unknown	தெரியாதது
+Damaged runlist.	சேதமடைந்த runlist.
+This drive isn't formatted as NTFS.	இந்த இயக்ககம் NTFS ஆக வடிவமைக்கப்படவில்லை.
+The NTFS boot sector is damaged.	NTFS boot sector சேதமடைந்துள்ளது.
+Damaged compressed data.	சேதமடைந்த சுருக்கப்பட்ட தரவு.
+Index entries	அட்டவணைப் பதிவுகள்
+This drive is locked with BitLocker. Unlock it in File Explorer first, then try again.	இந்த இயக்ககம் BitLocker-ஆல் பூட்டப்பட்டுள்ளது. முதலில் File Explorer-இல் திறந்து, பின்னர் மீண்டும் முயற்சிக்கவும்.
+The drive's file index (MFT) can't be read. A Deep scan may still find files.	இயக்ககத்தின் கோப்பு அட்டவணையை (MFT) படிக்க முடியவில்லை. ஆழ்ந்த ஸ்கேன் இன்னும் கோப்புகளைக் கண்டுபிடிக்கலாம்.
+Position outside the file's data.	கோப்பின் தரவுக்கு வெளியே உள்ள நிலை.
+Data lies past the end of the drive.	தரவு இயக்ககத்தின் முடிவைத் தாண்டி உள்ளது.
+Before the start of the file.	Before the start of the file.
+Lost folders	தொலைந்த கோப்புறைகள்
+{0} (repaired){1}	{0} (repaired){1}
+Part of the file lies past the end of the drive.	கோப்பின் ஒரு பகுதி இயக்ககத்தின் முடிவைத் தாண்டி உள்ளது.
+The file's map of where its data is stored is incomplete.	கோப்பின் தரவு எங்கே சேமிக்கப்பட்டுள்ளது என்ற வரைபடம் முழுமையில்லை.
+{0}Relationships	{0}Relationships
+{0}Relationship	{0}Relationship
+Id	Id
+Type	வகை
+Target	இலக்கு
+{0}body	{0}body
+{0}space	{0}space
+{0}document	{0}document
+{0}sheets	{0}sheets
+{0}sheet	{0}sheet
+{0}Types	{0}Types
+{0}Default	{0}Default
+Extension	Extension
+{0}Override	{0}Override
+{0}.rels	{0}.rels
+KUDURESCUE scans (*.kudurescue)	KUDURESCUE ஸ்கேன்கள் (*.kudurescue)
+{0}.saving	{0}.saving
+This isn't a KUDURESCUE scan file.	இது KUDURESCUE ஸ்கேன் கோப்பு அல்ல.
+This scan file can't be read: {0}	இந்த ஸ்கேன் கோப்பைப் படிக்க முடியவில்லை: {0}
+Theme	தோற்றம்
+SELECT ID, DeviceObject, VolumeName, InstallDate FROM Win32_ShadowCopy	SELECT ID, DeviceObject, VolumeName, InstallDate FROM Win32_ShadowCopy
+Create	உருவாக்கு
+Windows couldn't take a snapshot (error {0}).	Windows-ஆல் snapshot எடுக்க முடியவில்லை (பிழை {0}).
+SELECT * FROM Win32_ShadowCopy WHERE ID = '{0}'	SELECT * FROM Win32_ShadowCopy WHERE ID = '{0}'
+Recover deleted files with KUDURESCUE	KUDURESCUE மூலம் நீக்கப்பட்ட கோப்புகளை மீட்டெடு
+"{0}" --drive "%1"	"{0}" --drive "%1"
+jpg jpeg jpe jfif	jpg jpeg jpe jfif
+tif tiff dng cr2 nef arw	tif tiff dng cr2 nef arw
+webp avi wav	webp avi wav
+mp4 m4v mov m4a heic heif avif 3gp 3g2	mp4 m4v mov m4a heic heif avif 3gp 3g2
+mkv webm	mkv webm
+ogg oga ogv opus	ogg oga ogv opus
+zip docx xlsx pptx odt ods odp epub jar apk	zip docx xlsx pptx odt ods odp epub jar apk
+doc xls ppt msg	doc xls ppt msg
+Rar!	Rar!
+exe dll msi sys	exe dll msi sys
+sqlite sqlite3 db	sqlite sqlite3 db
+SQLite format 3	SQLite format 3
+Windows	Windows
+Program Files	Program Files
+Program Files (x86)	Program Files (x86)
+System Volume Information	System Volume Information
+Recovery	Recovery
+Previous Versions	Previous Versions
+Deleted since this snapshot ({0}). Copied from the snapshot, so it comes back perfectly.	இந்த snapshot-க்குப் பிறகு நீக்கப்பட்டது ({0}). snapshot-இலிருந்து நகலெடுக்கப்படுவதால் முழுமையாகத் திரும்பி வரும்.
+An older version: the file still exists but has changed since this snapshot ({0}).	பழைய பதிப்பு: கோப்பு இன்னும் உள்ளது, ஆனால் இந்த snapshot-க்குப் பிறகு மாறியுள்ளது ({0}).
+Missing theme resource {0}	Missing theme resource {0}
+Light	வெளிர்
+Styles	Styles
+Dark	இருண்ட
+Application	Application
+This drive's format isn't recognised. It may be damaged, unformatted or use a format KUDURESCUE doesn't support.	இந்த இயக்ககத்தின் வடிவம் அடையாளம் காணப்படவில்லை. அது சேதமடைந்திருக்கலாம், வடிவமைக்கப்படாமல் இருக்கலாம் அல்லது KUDURESCUE ஆதரிக்காத வடிவத்தைப் பயன்படுத்தலாம்.
+Error message shown: {0}	Error message shown: {0}
+Save	சேமி
+Cancel	ரத்துசெய்
+Choose a drive	ஒரு இயக்ககத்தைத் தேர்ந்தெடு
+Scan	ஸ்கேன் செய்
+Pick files	கோப்புகளைத் தேர்ந்தெடு
+Recover	மீட்டெடு
+KUDURESCUE	KUDURESCUE
+Open saved scan	சேமித்த ஸ்கேனைத் திற
+Settings	அமைப்புகள்
+About	பற்றி
+Files are still being recovered. Stop and close KUDURESCUE?	கோப்புகள் இன்னும் மீட்கப்படுகின்றன. நிறுத்தி KUDURESCUE-ஐ மூடவா?
+Start again with another drive	வேறு இயக்ககத்துடன் மீண்டும் தொடங்கு
+Stop the scan and start again?	ஸ்கேனை நிறுத்தி மீண்டும் தொடங்கவா?
+No drives were found.	இயக்ககங்கள் எதுவும் கிடைக்கவில்லை.
+Open a drive image…	இயக்கக நகல் படத்தைத் திற…
+Copy a failing drive first…	பழுதடையும் இயக்ககத்தை முதலில் நகலெடு…
+Where were the files?	கோப்புகள் எங்கே இருந்தன?
+Choose the drive the files were deleted from. KUDURESCUE only reads it; nothing on it is changed.	கோப்புகள் நீக்கப்பட்ட இயக்ககத்தைத் தேர்ந்தெடுக்கவும். KUDURESCUE அதைப் படிக்க மட்டுமே செய்யும்; அதில் எதுவும் மாற்றப்படாது.
+Check these first	முதலில் இவற்றைச் சரிபார்க்கவும்
+Files here come back perfectly, with no scan.	இங்குள்ள கோப்புகள் ஸ்கேன் இல்லாமலேயே முழுமையாகத் திரும்பி வரும்.
+Quick scan	விரைவு ஸ்கேன்
+Recommended	பரிந்துரைக்கப்படுகிறது
+Recently deleted files with their names and folders. Usually a minute or two.	சமீபத்தில் நீக்கப்பட்ட கோப்புகள், அவற்றின் பெயர்கள் மற்றும் கோப்புறைகளுடன். பொதுவாக ஓரிரு நிமிடங்கள்.
+ Searches the {0} of free space, where deleted files are{1}	நீக்கப்பட்ட கோப்புகள் உள்ள {0} காலியிடத்தைத் தேடுகிறது{1}
+: about {0}.	: சுமார் {0}.
+Searches the whole drive, because its format can't be read.	இயக்ககத்தின் வடிவத்தைப் படிக்க முடியாததால் முழு இயக்ககத்தையும் தேடுகிறது.
+Deep scan	ஆழ்ந்த ஸ்கேன்
+For formatted or damaged drives: finds photos, videos, documents, music, archives and more by their contents. Names and folders aren't kept.{0}	வடிவமைக்கப்பட்ட அல்லது சேதமடைந்த இயக்ககங்களுக்கு: புகைப்படங்கள், வீடியோக்கள், ஆவணங்கள், இசை, காப்பகங்கள் போன்றவற்றை அவற்றின் உள்ளடக்கத்தால் கண்டுபிடிக்கும். பெயர்களும் கோப்புறைகளும் வைக்கப்படாது.{0}
+How deep?	எவ்வளவு ஆழமாக?
+Unreadable or locked: Deep scan can still search it	படிக்க முடியாதது அல்லது பூட்டப்பட்டது: ஆழ்ந்த ஸ்கேன் இன்னும் தேடலாம்
+SSD with TRIM: deleted files are usually wiped within minutes	TRIM உள்ள SSD: நீக்கப்பட்ட கோப்புகள் பொதுவாகச் சில நிமிடங்களில் அழிக்கப்படும்
+Good chance	நல்ல வாய்ப்பு
+{0} drives aren't supported	{0} இயக்ககங்கள் ஆதரிக்கப்படவில்லை
+Windows drive: use the PC as little as possible	Windows இயக்ககம்: PC-ஐ முடிந்தவரை குறைவாகப் பயன்படுத்துங்கள்
+Recycle Bin on {0}	{0}-இல் மறுசுழற்சித் தொட்டி
+Empty{0}	காலி{0}
+(for your account)	(உங்கள் கணக்குக்கு)
+Show	காட்டு
+Deep	ஆழ்ந்த
+Quick	விரைவு
+Start {0} scan	{0} ஸ்கேனைத் தொடங்கு
+Start {0} scan on {1}	{1}-இல் {0} ஸ்கேனைத் தொடங்கு
+Reading a drive directly needs administrator rights. Windows will ask you.	இயக்ககத்தை நேரடியாகப் படிக்க நிர்வாகி உரிமைகள் தேவை. Windows உங்களிடம் கேட்கும்.
+Stop saving anything to {0} until you've recovered your files. New files can overwrite them.	உங்கள் கோப்புகளை மீட்கும் வரை {0}-இல் எதையும் சேமிக்காதீர்கள். புதிய கோப்புகள் அவற்றை மேலெழுதலாம்.
+Choose a drive first.	முதலில் ஒரு இயக்ககத்தைத் தேர்ந்தெடுக்கவும்.
+This drive isn't ready. If it's locked with BitLocker, unlock it in File Explorer first.	இந்த இயக்ககம் தயாராக இல்லை. BitLocker-ஆல் பூட்டப்பட்டிருந்தால், முதலில் File Explorer-இல் திறக்கவும்.
+{0} drives aren't supported.	{0} இயக்ககங்கள் ஆதரிக்கப்படவில்லை.
+KUDURESCUE needs administrator rights to read the drive directly. Press Start again and choose Yes when Windows asks.	இயக்ககத்தை நேரடியாகப் படிக்க KUDURESCUE-க்கு நிர்வாகி உரிமைகள் தேவை. மீண்டும் தொடங்கு அழுத்தி, Windows கேட்கும்போது ஆம் என்பதைத் தேர்ந்தெடுக்கவும்.
+{0} can't be scanned:\n\n{1}	{0}-ஐ ஸ்கேன் செய்ய முடியவில்லை:\n\n{1}
+Scanning {0}{1}	{0} ஸ்கேன் செய்யப்படுகிறது{1}
+Deep scan of {0} · looking for files by their contents	{0}-இன் ஆழ்ந்த ஸ்கேன் · உள்ளடக்கத்தால் கோப்புகளைத் தேடுகிறது
+Quick scan of {0} · reading the drive's file index	{0}-இன் விரைவு ஸ்கேன் · இயக்ககத்தின் கோப்பு அட்டவணையைப் படிக்கிறது
+Quick scan of {0} · reading the drive's folders	{0}-இன் விரைவு ஸ்கேன் · இயக்ககத்தின் கோப்புறைகளைப் படிக்கிறது
+{0} · nothing is written to {1}	{0} · {1}-இல் எதுவும் எழுதப்படாது
+Just found	இப்போது கண்டுபிடித்தது
+deleted files found	நீக்கப்பட்ட கோப்புகள் கிடைத்தன
+Recovery chance so far	இதுவரையான மீட்பு வாய்ப்பு
+Pause	இடைநிறுத்து
+Stop and show files	நிறுத்தி கோப்புகளைக் காட்டு
+You can stop at any time, or save the scan and carry on another time.	எப்போது வேண்டுமானாலும் நிறுத்தலாம், அல்லது ஸ்கேனைச் சேமித்து வேறொரு நேரம் தொடரலாம்.
+Save scan…	ஸ்கேனைச் சேமி…
+You can stop at any time to look at what's been found so far.	இதுவரை கண்டுபிடித்தவற்றைப் பார்க்க எப்போது வேண்டுமானாலும் நிறுத்தலாம்.
+Elapsed	கடந்த நேரம்
+Left about	இன்னும் சுமார்
+Paused	இடைநிறுத்தப்பட்டது
+{0} of {1}	{1}-இல் {0}
+Resume	மீண்டும் தொடங்கு
+Excellent {0}   ·   Partial or probably {1}   ·   Overwritten {2}	மிகச் சிறப்பு {0}   ·   பகுதி அல்லது பெரும்பாலும் {1}   ·   மேலெழுதப்பட்டது {2}
+Nothing yet…	இன்னும் எதுவுமில்லை…
+The scan of {0} stopped:\n\n{1}	{0}-இன் ஸ்கேன் நின்றது:\n\n{1}
+{1} scan of {0}{2}	{0}-இன் {1} ஸ்கேன்{2}
+ (stopped at {0}%)	({0}%-இல் நிறுத்தப்பட்டது)
+Version {0} is available	பதிப்பு {0} கிடைக்கிறது
+Open a drive image	இயக்கக நகல் படத்தைத் திற
+That image can't be opened:\n\n{0}	அந்த நகல் படத்தைத் திறக்க முடியவில்லை:\n\n{0}
+Choose a partition	ஒரு பகிர்வைத் தேர்ந்தெடு
+{0} holds {1} partitions. Which one were the files on?	{0}-இல் {1} பகிர்வுகள் உள்ளன. கோப்புகள் எதில் இருந்தன?
+That partition is encrypted with BitLocker, so it can't be read from an image.	அந்தப் பகிர்வு BitLocker-ஆல் மறையாக்கப்பட்டுள்ளது, எனவே நகல் படத்திலிருந்து படிக்க முடியாது.
+{0} (partition {1})	{0} (பகிர்வு {1})
+ · partition {0}	· பகிர்வு {0}
+Continue	தொடர்
+Copying a drive reads it directly, which needs administrator rights. Restart KUDURESCUE as administrator?	இயக்ககத்தை நகலெடுப்பது அதை நேரடியாகப் படிக்கும், அதற்கு நிர்வாகி உரிமைகள் தேவை. KUDURESCUE-ஐ நிர்வாகியாக மீண்டும் தொடங்கவா?
+{0} drive {1}.img	{0} drive {1}.img
+Save a copy of {0} (on a different drive)	{0}-இன் நகலைச் சேமி (வேறு இயக்ககத்தில்)
+Drive image (*.img)	இயக்கக நகல் படம் (*.img)
+Save the copy on a different drive from {0}: writing to {1} could overwrite the files you want back.	நகலை {0} அல்லாத வேறு இயக்ககத்தில் சேமிக்கவும்: {1}-இல் எழுதினால் நீங்கள் திரும்பப் பெற விரும்பும் கோப்புகள் மேலெழுதப்படலாம்.
+Not enough space: the copy needs {0}, but there's {1} free there.	போதுமான இடம் இல்லை: நகலுக்கு {0} தேவை, ஆனால் அங்கே {1} மட்டுமே காலியாக உள்ளது.
+Starting…	தொடங்குகிறது…
+Stop	நிறுத்து
+Copying {0}	{0} நகலெடுக்கப்படுகிறது
+Copying {0} to an image	{0} நகல் படமாக நகலெடுக்கப்படுகிறது
+Every sector is read once. Unreadable sectors are skipped and written as zeros, so a failing drive doesn't get stuck.	ஒவ்வொரு sector-உம் ஒருமுறை படிக்கப்படும். படிக்க முடியாத sector-கள் தவிர்க்கப்பட்டுப் பூஜ்யங்களாக எழுதப்படும், எனவே பழுதடையும் இயக்ககம் மாட்டிக்கொள்ளாது.
+{0} of {1}{2}	{1}-இல் {0}{2}
+ · {0} unreadable sectors skipped	· படிக்க முடியாத {0} sector-கள் தவிர்க்கப்பட்டன
+The copy stopped:\n\n{0}	நகலெடுத்தல் நின்றது:\n\n{0}
+{0} has been copied to {1}.{2}	{0}, {1}-க்கு நகலெடுக்கப்பட்டது.{2}
+\n\n{0} unreadable sectors were skipped; the drive may be failing, so keep using the copy.	\n\nபடிக்க முடியாத {0} sector-கள் தவிர்க்கப்பட்டன; இயக்ககம் பழுதடைந்து வரலாம், எனவே நகலையே பயன்படுத்துங்கள்.
+{0}\n\nScan the copy now?	{0}\n\nநகலை இப்போது ஸ்கேன் செய்யவா?
+Previous Versions of {0}	{0}-இன் முந்தைய பதிப்புகள்
+Looking for snapshots needs administrator rights	snapshot-களைத் தேட நிர்வாகி உரிமைகள் தேவை
+Look	பார்
+No snapshots	snapshot-கள் இல்லை
+{0} · newest {1}	{0} · சமீபத்தியது {1}
+Browse	உலாவு
+Choose a snapshot	ஒரு snapshot-ஐத் தேர்ந்தெடு
+Windows kept these copies of the drive. Pick one from before the files were deleted.	இயக்ககத்தின் இந்த நகல்களை Windows வைத்துள்ளது. கோப்புகள் நீக்கப்படுவதற்கு முந்தைய ஒன்றைத் தேர்ந்தெடுக்கவும்.
+Save this scan	இந்த ஸ்கேனைச் சேமி
+Saved. Open it again with "Open saved scan"{0}	சேமிக்கப்பட்டது. "சேமித்த ஸ்கேனைத் திற" மூலம் மீண்டும் திறக்கவும்{0}
+to see these files or carry on scanning.	இந்தக் கோப்புகளைப் பார்க்க அல்லது ஸ்கேனைத் தொடர.
+The scan couldn't be saved:\n\n{0}	ஸ்கேனைச் சேமிக்க முடியவில்லை:\n\n{0}
+Snapshot	Snapshot
+Open a saved scan	சேமித்த ஸ்கேனைத் திற
+Opening this scan reads the drive, which needs administrator rights.	இந்த ஸ்கேனைத் திறப்பது இயக்ககத்தைப் படிக்கும், அதற்கு நிர்வாகி உரிமைகள் தேவை.
+That Previous Versions snapshot no longer exists. Windows removes old snapshots to make room.	அந்த முந்தைய பதிப்புகள் snapshot இனி இல்லை. இடம் உருவாக்க Windows பழைய snapshot-களை அகற்றுகிறது.
+The drive or image this scan was made from can't be opened ({0}):\n\n{1}	இந்த ஸ்கேன் எடுக்கப்பட்ட இயக்ககம் அல்லது நகல் படத்தைத் திறக்க முடியவில்லை ({0}):\n\n{1}
+This drive looks different from when the scan was saved (it may have been formatted, or it's another drive). Recovered files could be wrong. Open the scan anyway?	ஸ்கேன் சேமிக்கப்பட்டபோது இருந்ததைவிட இந்த இயக்ககம் வேறுபட்டுத் தெரிகிறது (வடிவமைக்கப்பட்டிருக்கலாம், அல்லது வேறு இயக்ககமாக இருக்கலாம்). மீட்ட கோப்புகள் தவறாக இருக்கலாம். இருந்தாலும் ஸ்கேனைத் திறக்கவா?
+The drive can't be read as it was when the scan was saved:\n\n{0}	ஸ்கேன் சேமிக்கப்பட்டபோது இருந்தபடி இயக்ககத்தைப் படிக்க முடியவில்லை:\n\n{0}
+{1} (saved {0})	{1} ({0} சேமிக்கப்பட்டது)
+Settings · KUDURESCUE	அமைப்புகள் · KUDURESCUE
+Appearance	தோற்றம்
+Same as Windows	Windows போலவே
+Language	மொழி
+Recovering	மீட்டெடுத்தல்
+Keep the original folders when recovering	மீட்கும்போது மூலக் கோப்புறைகளை வைத்திரு
+Recover partial files too (marked "(PARTIAL)" in the name)	பகுதிக் கோப்புகளையும் மீட்டெடு (பெயரில் "(PARTIAL)" எனக் குறிக்கப்படும்)
+KUDURESCUE never writes to the drive it recovers from, and won't save recovered files there.	KUDURESCUE தான் மீட்கும் இயக்ககத்தில் ஒருபோதும் எழுதாது, மீட்ட கோப்புகளையும் அங்கே சேமிக்காது.
+File Explorer	File Explorer
+Add "Recover deleted files with KUDURESCUE" to drives' right-click menu	இயக்ககங்களின் வலது கிளிக் மெனுவில் "KUDURESCUE மூலம் நீக்கப்பட்ட கோப்புகளை மீட்டெடு" சேர்
+For your Windows account only. On Windows 11 it's under "Show more options".	உங்கள் Windows கணக்குக்கு மட்டும். Windows 11-இல் இது "மேலும் விருப்பங்களைக் காட்டு" கீழ் இருக்கும்.
+Updates	புதுப்பிப்புகள்
+Check for a new KUDURESCUE version when it starts	தொடங்கும்போது புதிய KUDURESCUE பதிப்பைச் சரிபார்
+Only asks GitHub for the latest version number. Nothing is downloaded without asking.	சமீபத்திய பதிப்பு எண்ணை மட்டுமே GitHub-இடம் கேட்கிறது. கேட்காமல் எதுவும் பதிவிறக்கப்படாது.
+About KUDURESCUE	KUDURESCUE பற்றி
+Close	மூடு
+Version {0} · Get deleted files back	பதிப்பு {0} · நீக்கப்பட்ட கோப்புகளைத் திரும்பப் பெறுங்கள்
+Azeem, with Claude and	Azeem, with Claude and
+Made by	Made by
+Licence	உரிமம்
+MIT · free and open source	MIT · இலவசம், திறந்த மூலம்
+View	பார்
+Source code	மூலக் குறியீடு
+Its own engine: reads the drive directly, never writes to it	சொந்த இயந்திரம்: இயக்ககத்தை நேரடியாகப் படிக்கும், ஒருபோதும் அதில் எழுதாது
+Third-party	மூன்றாம் தரப்பு
+Third-party notices	மூன்றாம் தரப்பு அறிவிப்புகள்
+No recovery tool can bring back files whose space has been reused, files on SSDs that have already wiped them (TRIM), or files encrypted with Windows EFS. KUDURESCUE tells you which files are still there before you recover anything.	இடம் மீண்டும் பயன்படுத்தப்பட்ட கோப்புகள், ஏற்கனவே அழித்துவிட்ட (TRIM) SSD-களிலுள்ள கோப்புகள், Windows EFS-ஆல் மறையாக்கப்பட்ட கோப்புகள் ஆகியவற்றை எந்த மீட்புக் கருவியாலும் திரும்பக் கொண்டுவர முடியாது. எதையும் மீட்கும் முன், எந்தக் கோப்புகள் இன்னும் உள்ளன என்று KUDURESCUE சொல்லும்.
+Check for updates	புதுப்பிப்புகளைச் சரிபார்
+Couldn't find any published version yet.	இன்னும் வெளியிடப்பட்ட பதிப்பு எதுவும் கிடைக்கவில்லை.
+KUDURESCUE {0} is available. Open the download page?	KUDURESCUE {0} கிடைக்கிறது. பதிவிறக்கப் பக்கத்தைத் திறக்கவா?
+You have the latest version.	உங்களிடம் சமீபத்திய பதிப்பு உள்ளது.
+Couldn't check for updates. Check your internet connection and try again.	புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.
+Keep the original folders	மூலக் கோப்புறைகளை வைத்திரு
+Partly whole photos (JPEG, PNG) and Word, Excel and PowerPoint files also get a repaired copy next to them, "name (repaired)", that opens: the part of a photo that's left with the rest grey, or the text, sheets and slides that can still be read.	பகுதியாக முழுமையான புகைப்படங்களுக்கும் (JPEG, PNG) Word, Excel, PowerPoint கோப்புகளுக்கும் அருகில் திறக்கக்கூடிய ஒரு சரிசெய்த நகல் "name (repaired)" கிடைக்கும்: புகைப்படத்தில் மீதமுள்ள பகுதி, மீதி சாம்பல் நிறத்தில்; அல்லது இன்னும் படிக்கக்கூடிய உரை, தாள்கள், ஸ்லைடுகள்.
+Name	பெயர்
+Size	அளவு
+Modified	மாற்றப்பட்டது
+Recovery chance	மீட்பு வாய்ப்பு
+Original folders	மூலக் கோப்புறைகள்
+Search names	பெயர்களில் தேடு
+Recycle Bin	மறுசுழற்சித் தொட்டி
+All	அனைத்தும்
+Any chance	எந்த வாய்ப்பும்
+{0} of {1} shown	{1}-இல் {0} காட்டப்படுகிறது
+No deleted files were found.	நீக்கப்பட்ட கோப்புகள் எதுவும் கிடைக்கவில்லை.
+Select a file to see it here.	இங்கே பார்க்க ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்.
+Found {0} into the drive	இயக்ககத்தில் {0} தூரத்தில் கண்டுபிடிக்கப்பட்டது
+Was in {0}\\{1}	{0}\\{1}-இல் இருந்தது
+Deleted {0}	நீக்கப்பட்டது {0}
+Length: {0}	நீளம்: {0}
+Tick the files you want back	நீங்கள் திரும்பப் பெற விரும்பும் கோப்புகளைத் தேர்வுசெய்யவும்
+{0} ticked · {1}	{0} தேர்வுசெய்யப்பட்டது · {1}
+Overwritten and encrypted files can't be recovered, so they can't be ticked.	மேலெழுதப்பட்ட மற்றும் மறையாக்கப்பட்ட கோப்புகளை மீட்க முடியாது, எனவே அவற்றைத் தேர்வுசெய்ய முடியாது.
+Tick all shown	காட்டப்படும் அனைத்தையும் தேர்வுசெய்
+Untick all	அனைத்துத் தேர்வுகளையும் நீக்கு
+Recover…	மீட்டெடு…
+Recover {0}…	{0}-ஐ மீட்டெடு…
+Continue the Deep scan	ஆழ்ந்த ஸ்கேனைத் தொடர்
+Back to files	கோப்புகளுக்குத் திரும்பு
+Browse…	உலாவு…
+Choose where to save the recovered files (on a different drive)	மீட்ட கோப்புகளை எங்கே சேமிப்பது என்று தேர்ந்தெடு (வேறு இயக்ககத்தில்)
+Where should the recovered files go?	மீட்ட கோப்புகள் எங்கே செல்ல வேண்டும்?
+Choose a different drive from {0}, so the files you're rescuing aren't overwritten.	நீங்கள் மீட்கும் கோப்புகள் மேலெழுதப்படாமல் இருக்க, {0} அல்லாத வேறு இயக்ககத்தைத் தேர்ந்தெடுக்கவும்.
+Choose a folder on another drive, like a USB drive.	USB இயக்ககம் போன்ற வேறு இயக்ககத்திலுள்ள ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்.
+Enter a full folder path, like F:\\Recovered.	F:\\Recovered போன்ற முழுக் கோப்புறைப் பாதையை உள்ளிடவும்.
+{0} can't be chosen: saving there could overwrite the files you're recovering.	{0}-ஐத் தேர்ந்தெடுக்க முடியாது: அங்கே சேமித்தால் நீங்கள் மீட்கும் கோப்புகள் மேலெழுதப்படலாம்.
+That folder name isn't valid.	அந்தக் கோப்புறைப் பெயர் செல்லாது.
+Not enough space: {0} is needed, but {1} only has {2} free.	போதுமான இடம் இல்லை: {0} தேவை, ஆனால் {1}-இல் {2} மட்டுமே காலியாக உள்ளது.
+{0} has {1} free. {2} is needed.	{0}-இல் {1} காலியாக உள்ளது. {2} தேவை.
+Recover {0}{1}	{0}-ஐ மீட்டெடு{1}
+ to {0}	{0}-க்கு
+Recovering {0} to {1}	{0}, {1}-க்கு மீட்கப்படுகிறது
+Reading from {0} only. Nothing on it is changed.	{0}-இலிருந்து படிக்க மட்டுமே செய்கிறது. அதில் எதுவும் மாற்றப்படாது.
+File {0} of {1} · {2} of {3}	{1}-இல் கோப்பு {0} · {3}-இல் {2}
+Stopped: {0} recovered	நிறுத்தப்பட்டது: {0} மீட்கப்பட்டது
+{0} recovered	{0} மீட்கப்பட்டது
+{0} saved to {1}	{0}, {1}-இல் சேமிக்கப்பட்டது
+{0} only partly there: marked "(PARTIAL)" in the name. Parts may be damaged.	{0} பகுதியாக மட்டுமே உள்ளது: பெயரில் "(PARTIAL)" எனக் குறிக்கப்பட்டுள்ளது. சில பகுதிகள் சேதமடைந்திருக்கலாம்.
+1 of them also has a repaired copy next to it, "(repaired)" in the name, that opens.	அவற்றில் 1-க்கு அருகில் திறக்கக்கூடிய, பெயரில் "(repaired)" உள்ள சரிசெய்த நகலும் உள்ளது.
+{0} of them also have a repaired copy next to them, "(repaired)" in the name, that open.	அவற்றில் {0}-க்கு அருகில் திறக்கக்கூடிய, பெயரில் "(repaired)" உள்ள சரிசெய்த நகல்களும் உள்ளன.
+{0} skipped (overwritten, encrypted, or partial with that option off).	{0} தவிர்க்கப்பட்டன (மேலெழுதப்பட்டவை, மறையாக்கப்பட்டவை, அல்லது அந்த விருப்பம் அணைக்கப்பட்ட நிலையில் பகுதியானவை).
+{0} damaged sectors on {1} couldn't be read; those parts were filled with zeros. The drive may be failing.	{1}-இல் சேதமடைந்த {0} sector-களைப் படிக்க முடியவில்லை; அந்தப் பகுதிகள் பூஜ்யங்களால் நிரப்பப்பட்டன. இயக்ககம் பழுதடைந்து வரலாம்.
+{0} couldn't be recovered:	{0}-ஐ மீட்க முடியவில்லை:
+…and {0} more.	…மற்றும் இன்னும் {0}.
+Open folder	கோப்புறையைத் திற
+Check the recovered files before deleting anything else.	வேறு எதையும் நீக்கும் முன் மீட்ட கோப்புகளைச் சரிபார்க்கவும்.
+Read only	Read only
+Not supported	Not supported
+{0} ran into a problem it couldn't get past, and has to close.	{0} கடக்க முடியாத ஒரு சிக்கலைச் சந்தித்தது, மூட வேண்டியுள்ளது.
+{0} item	{0} உருப்படி
+{0} items	{0} உருப்படிகள்
+{0} snapshot	{0} snapshot
+{0} snapshots	{0} snapshot-கள்
+{0} file	{0} கோப்பு
+{0} files	{0} கோப்புகள்

@@ -1,0 +1,395 @@
+Something went wrong:\n\n{0}	Etwas ist schiefgelaufen:\n\n{0}
+Azeem Bukhari	Azeem Bukhari
+less than a second	weniger als eine Sekunde
+{0} h {1} min	{0} Std. {1} Min.
+{0} min {1} s	{0} Min. {1} Sek.
+RIFF	RIFF
+OTTO	OTTO
+!BDN	!BDN
+ftyp	ftyp
+.dng	.dng
+.nef	.nef
+.arw	.arw
+.tif	.tif
+.doc	.doc
+Workbook	Workbook
+Book	Book
+.xls	.xls
+PowerPoint Document	PowerPoint Document
+.ppt	.ppt
+.ole	.ole
+.avi	.avi
+.wav	.wav
+.webp	.webp
+.webm	.webm
+.mkv	.mkv
+.opus	.opus
+.ogg	.ogg
+.dll	.dll
+.exe	.exe
+the whole drive	das ganze Laufwerk
+free space on {0}	freier Platz auf {0}
+Searched	Durchsucht
+Found by its contents; its name, folder and dates weren't kept.	Am Inhalt erkannt; Name, Ordner und Datum sind nicht erhalten.
+Found by its contents; where it ends had to be guessed, so it may include extra data at the end.	Am Inhalt erkannt; wo die Datei endet, musste geschätzt werden, daher kann am Ende zusätzlicher Inhalt dabei sein.
+Photo	Foto
+Video	Video
+Document	Dokument
+Audio	Audio
+Archive	Archiv
+Email	E-Mail
+Design	Design
+Data	Daten
+Program	Programm
+File	Datei
+Read past the end of {0}.	Über das Ende von {0} hinaus gelesen.
+Unexpected end of {0}.	Unerwartetes Ende von {0}.
+Reading a drive directly needs administrator rights.	Ein Laufwerk direkt zu lesen braucht Administratorrechte.
+Drive {0}: can't be opened: {1}	Laufwerk {0}: kann nicht geöffnet werden: {1}
+Drive {0}:	Laufwerk {0}:
+Not a drive letter: {0}	Kein Laufwerksbuchstabe: {0}
+Can't move to byte {0} on {1}: {2}	Kann nicht zu Byte {0} auf {1} springen: {2}
+Can't read byte {0} on {1}: {2}	Kann Byte {0} auf {1} nicht lesen: {2}
+Internal SSD	Interne SSD
+Internal hard drive	Interne Festplatte
+USB drive	USB-Laufwerk
+Memory card	Speicherkarte
+Virtual drive	Virtuelles Laufwerk
+Drive	Laufwerk
+Not ready	Nicht bereit
+Locked or not ready	Gesperrt oder nicht bereit
+This drive isn't formatted as exFAT.	Dieses Laufwerk ist nicht als exFAT formatiert.
+The exFAT boot sector is damaged.	Der exFAT-Bootsektor ist beschädigt.
+Folders	Ordner
+This file was stored in pieces and the map of them is gone; it's read from consecutive clusters, so parts may be wrong.	Diese Datei wurde in Stücken gespeichert, und die Übersicht dazu fehlt; sie wird aus aufeinanderfolgenden Clustern gelesen, daher können Teile falsch sein.
+This drive isn't formatted as FAT.	Dieses Laufwerk ist nicht als FAT formatiert.
+The FAT boot sector is damaged.	Der FAT-Bootsektor ist beschädigt.
+Windows only kept part of where this file starts; KUDURESCUE worked out the rest.	Windows hat nur einen Teil davon behalten, wo diese Datei beginnt; KUDURESCUE hat den Rest ermittelt.
+On FAT drives the file is read from consecutive clusters; if it was stored in pieces, parts may be wrong.	Auf FAT-Laufwerken wird die Datei aus aufeinanderfolgenden Clustern gelesen; wurde sie in Stücken gespeichert, können Teile falsch sein.
+The first letter of its name was lost when it was deleted.	Der erste Buchstabe des Namens ging beim Löschen verloren.
+Folder · {0}	Ordner · {0}
+Folder	Ordner
+ok	ok
+warn	warn
+bad	bad
+jpg jpeg jpe jfif png gif bmp tif tiff webp heic heif avif ico raw cr2 cr3 crw nef nrw arw srf sr2 orf rw2 raf dng pef srw x3f 3fr erf kdc mrw psb	jpg jpeg jpe jfif png gif bmp tif tiff webp heic heif avif ico raw cr2 cr3 crw nef nrw arw srf sr2 orf rw2 raf dng pef srw x3f 3fr erf kdc mrw psb
+mp4 m4v mov avi mkv wmv flv webm mpg mpeg m2ts mts ts 3gp 3g2 vob ogv mxf divx	mp4 m4v mov avi mkv wmv flv webm mpg mpeg m2ts mts ts 3gp 3g2 vob ogv mxf divx
+pdf doc docx docm dot dotx xls xlsx xlsm xlsb xlt xltx ppt pptx pptm pps ppsx odt ods odp odg rtf txt md pages numbers key wps wpd xps oxps one	pdf doc docx docm dot dotx xls xlsx xlsm xlsb xlt xltx ppt pptx pptm pps ppsx odt ods odp odg rtf txt md pages numbers key wps wpd xps oxps one
+mp3 wav flac m4a aac ogg oga opus wma aif aiff alac mid midi amr ape	mp3 wav flac m4a aac ogg oga opus wma aif aiff alac mid midi amr ape
+zip rar 7z tar gz tgz bz2 tbz2 xz txz zst cab arj lzh lha z	zip rar 7z tar gz tgz bz2 tbz2 xz txz zst cab arj lzh lha z
+pst ost eml msg mbox emlx vcf ics vcs	pst ost eml msg mbox emlx vcf ics vcs
+psd ai eps svg cdr indd idml dwg dxf sketch fig xd afdesign afphoto afpub skp blend fbx obj stl 3ds max c4d	psd ai eps svg cdr indd idml dwg dxf sketch fig xd afdesign afphoto afpub skp blend fbx obj stl 3ds max c4d
+epub mobi azw azw3 fb2 djvu csv tsv json xml yaml yml html htm sql sqlite sqlite3 db mdb accdb qbw qbb log ini cfg conf cs c cpp h hpp java py js ts jsx tsx php rb go rs swift kt vb ps1 bat cmd sh css scss ipynb	epub mobi azw azw3 fb2 djvu csv tsv json xml yaml yml html htm sql sqlite sqlite3 db mdb accdb qbw qbb log ini cfg conf cs c cpp h hpp java py js ts jsx tsx php rb go rs swift kt vb ps1 bat cmd sh css scss ipynb
+exe msi msix appx dll sys iso img vhd vhdx vmdk vdi ova qcow2 apk ttf otf woff woff2 jar	exe msi msix appx dll sys iso img vhd vhdx vmdk vdi ova qcow2 apk ttf otf woff woff2 jar
+Email & contacts	E-Mails und Kontakte
+Data & code	Daten und Code
+Programs & disks	Programme und Datenträger
+Photos	Fotos
+Videos	Videos
+Documents	Dokumente
+Music	Musik
+Archives	Archive
+Other	Sonstiges
+Excellent	Sehr gut
+Probably	Wahrscheinlich
+Partial · {0}%	Teilweise · {0} %
+Overwritten	Überschrieben
+Encrypted	Verschlüsselt
+Excellent: it's still in the Recycle Bin	Sehr gut: Sie ist noch im Papierkorb
+Excellent: it's kept in a Previous Versions snapshot	Sehr gut: Sie ist in einer Momentaufnahme der Vorgängerversionen erhalten
+Excellent: every part is still on the drive	Sehr gut: Jeder Teil ist noch auf dem Laufwerk
+Probably: its data is free on the drive, but where it starts had to be worked out. Check the file after recovering it	Wahrscheinlich: Ihre Daten sind auf dem Laufwerk frei, aber wo sie beginnt, musste ermittelt werden. Prüfen Sie die Datei nach dem Wiederherstellen
+Partial: {0}% is still on the drive; the rest has been reused by other files	Teilweise: {0} % sind noch auf dem Laufwerk; der Rest wurde von anderen Dateien wiederverwendet
+Overwritten: other files now use this space	Überschrieben: Andere Dateien nutzen diesen Platz jetzt
+Encrypted by Windows (EFS): it can't be recovered without the original user's key	Von Windows verschlüsselt (EFS): Ohne den Schlüssel des ursprünglichen Benutzers kann sie nicht wiederhergestellt werden
+This isn't a VHD file.	Das ist keine VHD-Datei.
+This is a differencing VHD; open its parent disk instead.	Das ist eine differenzierende VHD; öffnen Sie stattdessen ihren übergeordneten Datenträger.
+This VHD type isn't supported.	Diese VHD-Art wird nicht unterstützt.
+The VHD's dynamic disk header is damaged.	Der dynamische Datenträgerkopf der VHD ist beschädigt.
+Unexpected end of the VHD file.	Unerwartetes Ende der VHD-Datei.
+Partition {0} · {1} · {2}{3}	Partition {0} · {1} · {2}{3}
+Drive images (*.img; *.dd; *.raw; *.bin; *.vhd)	Laufwerksabbilder (*.img; *.dd; *.raw; *.bin; *.vhd)
+All files	Alle Dateien
+VHDX files aren't supported yet. Double-click the file to attach it in Windows, then scan its drive letter.	VHDX-Dateien werden noch nicht unterstützt. Doppelklicken Sie auf die Datei, um sie in Windows einzubinden, und scannen Sie dann ihren Laufwerksbuchstaben.
+EFI PART	EFI PART
+Unknown	Unbekannt
+Damaged runlist.	Beschädigte Runlist.
+This drive isn't formatted as NTFS.	Dieses Laufwerk ist nicht als NTFS formatiert.
+The NTFS boot sector is damaged.	Der NTFS-Bootsektor ist beschädigt.
+Damaged compressed data.	Beschädigte komprimierte Daten.
+Index entries	Indexeinträge
+This drive is locked with BitLocker. Unlock it in File Explorer first, then try again.	Dieses Laufwerk ist mit BitLocker gesperrt. Entsperren Sie es zuerst im Datei-Explorer und versuchen Sie es dann noch einmal.
+The drive's file index (MFT) can't be read. A Deep scan may still find files.	Das Dateiverzeichnis (MFT) des Laufwerks kann nicht gelesen werden. Eine Tiefensuche findet vielleicht trotzdem Dateien.
+Position outside the file's data.	Position außerhalb der Daten der Datei.
+Data lies past the end of the drive.	Die Daten liegen hinter dem Ende des Laufwerks.
+Before the start of the file.	Before the start of the file.
+Lost folders	Verlorene Ordner
+{0} (repaired){1}	{0} (repaired){1}
+Part of the file lies past the end of the drive.	Ein Teil der Datei liegt hinter dem Ende des Laufwerks.
+The file's map of where its data is stored is incomplete.	Die Übersicht, wo die Daten der Datei liegen, ist unvollständig.
+{0}Relationships	{0}Relationships
+{0}Relationship	{0}Relationship
+Id	Id
+Type	Typ
+Target	Ziel
+{0}body	{0}body
+{0}space	{0}space
+{0}document	{0}document
+{0}sheets	{0}sheets
+{0}sheet	{0}sheet
+{0}Types	{0}Types
+{0}Default	{0}Default
+Extension	Extension
+{0}Override	{0}Override
+{0}.rels	{0}.rels
+KUDURESCUE scans (*.kudurescue)	KUDURESCUE-Scans (*.kudurescue)
+{0}.saving	{0}.saving
+This isn't a KUDURESCUE scan file.	Das ist keine KUDURESCUE-Scandatei.
+This scan file can't be read: {0}	Diese Scandatei kann nicht gelesen werden: {0}
+Theme	Design
+SELECT ID, DeviceObject, VolumeName, InstallDate FROM Win32_ShadowCopy	SELECT ID, DeviceObject, VolumeName, InstallDate FROM Win32_ShadowCopy
+Create	Erstellen
+Windows couldn't take a snapshot (error {0}).	Windows konnte keine Momentaufnahme erstellen (Fehler {0}).
+SELECT * FROM Win32_ShadowCopy WHERE ID = '{0}'	SELECT * FROM Win32_ShadowCopy WHERE ID = '{0}'
+Recover deleted files with KUDURESCUE	Gelöschte Dateien mit KUDURESCUE wiederherstellen
+"{0}" --drive "%1"	"{0}" --drive "%1"
+jpg jpeg jpe jfif	jpg jpeg jpe jfif
+tif tiff dng cr2 nef arw	tif tiff dng cr2 nef arw
+webp avi wav	webp avi wav
+mp4 m4v mov m4a heic heif avif 3gp 3g2	mp4 m4v mov m4a heic heif avif 3gp 3g2
+mkv webm	mkv webm
+ogg oga ogv opus	ogg oga ogv opus
+zip docx xlsx pptx odt ods odp epub jar apk	zip docx xlsx pptx odt ods odp epub jar apk
+doc xls ppt msg	doc xls ppt msg
+Rar!	Rar!
+exe dll msi sys	exe dll msi sys
+sqlite sqlite3 db	sqlite sqlite3 db
+SQLite format 3	SQLite format 3
+Windows	Windows
+Program Files	Program Files
+Program Files (x86)	Program Files (x86)
+System Volume Information	System Volume Information
+Recovery	Recovery
+Previous Versions	Previous Versions
+Deleted since this snapshot ({0}). Copied from the snapshot, so it comes back perfectly.	Seit dieser Momentaufnahme gelöscht ({0}). Aus der Momentaufnahme kopiert, daher kommt sie fehlerfrei zurück.
+An older version: the file still exists but has changed since this snapshot ({0}).	Eine ältere Version: Die Datei gibt es noch, aber sie hat sich seit dieser Momentaufnahme geändert ({0}).
+Missing theme resource {0}	Missing theme resource {0}
+Light	Hell
+Styles	Styles
+Dark	Dunkel
+Application	Application
+This drive's format isn't recognised. It may be damaged, unformatted or use a format KUDURESCUE doesn't support.	Das Format dieses Laufwerks wird nicht erkannt. Es ist vielleicht beschädigt, nicht formatiert oder nutzt ein Format, das KUDURESCUE nicht unterstützt.
+Error message shown: {0}	Error message shown: {0}
+Save	Speichern
+Cancel	Abbrechen
+Choose a drive	Ein Laufwerk wählen
+Scan	Scannen
+Pick files	Dateien auswählen
+Recover	Wiederherstellen
+KUDURESCUE	KUDURESCUE
+Open saved scan	Gespeicherten Scan öffnen
+Settings	Einstellungen
+About	Info
+Files are still being recovered. Stop and close KUDURESCUE?	Dateien werden noch wiederhergestellt. Stoppen und KUDURESCUE schließen?
+Start again with another drive	Mit einem anderen Laufwerk neu beginnen
+Stop the scan and start again?	Den Scan stoppen und neu beginnen?
+No drives were found.	Es wurden keine Laufwerke gefunden.
+Open a drive image…	Ein Laufwerksabbild öffnen…
+Copy a failing drive first…	Ein defektes Laufwerk zuerst kopieren…
+Where were the files?	Wo waren die Dateien?
+Choose the drive the files were deleted from. KUDURESCUE only reads it; nothing on it is changed.	Wählen Sie das Laufwerk, von dem die Dateien gelöscht wurden. KUDURESCUE liest es nur; darauf wird nichts verändert.
+Check these first	Zuerst hier nachsehen
+Files here come back perfectly, with no scan.	Dateien hier kommen fehlerfrei zurück, ohne Scan.
+Quick scan	Schneller Scan
+Recommended	Empfohlen
+Recently deleted files with their names and folders. Usually a minute or two.	Kürzlich gelöschte Dateien mit ihren Namen und Ordnern. Meist ein bis zwei Minuten.
+ Searches the {0} of free space, where deleted files are{1}	Durchsucht die {0} freien Platz, in denen gelöschte Dateien liegen{1}
+: about {0}.	: etwa {0}.
+Searches the whole drive, because its format can't be read.	Durchsucht das ganze Laufwerk, weil sein Format nicht gelesen werden kann.
+Deep scan	Tiefensuche
+For formatted or damaged drives: finds photos, videos, documents, music, archives and more by their contents. Names and folders aren't kept.{0}	Für formatierte oder beschädigte Laufwerke: findet Fotos, Videos, Dokumente, Musik, Archive und mehr an ihrem Inhalt. Namen und Ordner bleiben nicht erhalten.{0}
+How deep?	Wie gründlich?
+Unreadable or locked: Deep scan can still search it	Unlesbar oder gesperrt: Die Tiefensuche kann es trotzdem durchsuchen
+SSD with TRIM: deleted files are usually wiped within minutes	SSD mit TRIM: Gelöschte Dateien werden meist innerhalb von Minuten gelöscht
+Good chance	Gute Chancen
+{0} drives aren't supported	{0}-Laufwerke werden nicht unterstützt
+Windows drive: use the PC as little as possible	Windows-Laufwerk: Nutzen Sie den PC so wenig wie möglich
+Recycle Bin on {0}	Papierkorb auf {0}
+Empty{0}	Leer{0}
+(for your account)	(für Ihr Konto)
+Show	Zeigen
+Deep	Tief
+Quick	Schnell
+Start {0} scan	{0}-Scan starten
+Start {0} scan on {1}	{0}-Scan auf {1} starten
+Reading a drive directly needs administrator rights. Windows will ask you.	Ein Laufwerk direkt zu lesen braucht Administratorrechte. Windows wird Sie fragen.
+Stop saving anything to {0} until you've recovered your files. New files can overwrite them.	Speichern Sie nichts mehr auf {0}, bis Sie Ihre Dateien wiederhergestellt haben. Neue Dateien können sie überschreiben.
+Choose a drive first.	Wählen Sie zuerst ein Laufwerk.
+This drive isn't ready. If it's locked with BitLocker, unlock it in File Explorer first.	Dieses Laufwerk ist nicht bereit. Ist es mit BitLocker gesperrt, entsperren Sie es zuerst im Datei-Explorer.
+{0} drives aren't supported.	{0}-Laufwerke werden nicht unterstützt.
+KUDURESCUE needs administrator rights to read the drive directly. Press Start again and choose Yes when Windows asks.	KUDURESCUE braucht Administratorrechte, um das Laufwerk direkt zu lesen. Drücken Sie noch einmal Starten und wählen Sie Ja, wenn Windows fragt.
+{0} can't be scanned:\n\n{1}	{0} kann nicht gescannt werden:\n\n{1}
+Scanning {0}{1}	{0} wird gescannt{1}
+Deep scan of {0} · looking for files by their contents	Tiefensuche auf {0} · Dateien werden an ihrem Inhalt gesucht
+Quick scan of {0} · reading the drive's file index	Schneller Scan von {0} · das Dateiverzeichnis des Laufwerks wird gelesen
+Quick scan of {0} · reading the drive's folders	Schneller Scan von {0} · die Ordner des Laufwerks werden gelesen
+{0} · nothing is written to {1}	{0} · auf {1} wird nichts geschrieben
+Just found	Gerade gefunden
+deleted files found	gelöschte Dateien gefunden
+Recovery chance so far	Bisherige Chance auf Wiederherstellung
+Pause	Anhalten
+Stop and show files	Stoppen und Dateien zeigen
+You can stop at any time, or save the scan and carry on another time.	Sie können jederzeit stoppen, oder den Scan speichern und ein andermal weitermachen.
+Save scan…	Scan speichern…
+You can stop at any time to look at what's been found so far.	Sie können jederzeit stoppen, um sich anzusehen, was bisher gefunden wurde.
+Elapsed	Vergangen
+Left about	Noch etwa
+Paused	Angehalten
+{0} of {1}	{0} von {1}
+Resume	Fortsetzen
+Excellent {0}   ·   Partial or probably {1}   ·   Overwritten {2}	Sehr gut {0}   ·   Teilweise oder wahrscheinlich {1}   ·   Überschrieben {2}
+Nothing yet…	Noch nichts…
+The scan of {0} stopped:\n\n{1}	Der Scan von {0} hat aufgehört:\n\n{1}
+{1} scan of {0}{2}	{1}-Scan von {0}{2}
+ (stopped at {0}%)	(bei {0} % gestoppt)
+Version {0} is available	Version {0} ist verfügbar
+Open a drive image	Ein Laufwerksabbild öffnen
+That image can't be opened:\n\n{0}	Dieses Abbild kann nicht geöffnet werden:\n\n{0}
+Choose a partition	Eine Partition wählen
+{0} holds {1} partitions. Which one were the files on?	{0} enthält {1} Partitionen. Auf welcher waren die Dateien?
+That partition is encrypted with BitLocker, so it can't be read from an image.	Diese Partition ist mit BitLocker verschlüsselt und kann daher nicht aus einem Abbild gelesen werden.
+{0} (partition {1})	{0} (Partition {1})
+ · partition {0}	· Partition {0}
+Continue	Weiter
+Copying a drive reads it directly, which needs administrator rights. Restart KUDURESCUE as administrator?	Ein Laufwerk zu kopieren liest es direkt und braucht dafür Administratorrechte. KUDURESCUE als Administrator neu starten?
+{0} drive {1}.img	{0} drive {1}.img
+Save a copy of {0} (on a different drive)	Eine Kopie von {0} speichern (auf einem anderen Laufwerk)
+Drive image (*.img)	Laufwerksabbild (*.img)
+Save the copy on a different drive from {0}: writing to {1} could overwrite the files you want back.	Speichern Sie die Kopie auf einem anderen Laufwerk als {0}: Schreiben auf {1} könnte die Dateien überschreiben, die Sie zurückwollen.
+Not enough space: the copy needs {0}, but there's {1} free there.	Nicht genug Platz: Die Kopie braucht {0}, aber dort sind {1} frei.
+Starting…	Wird gestartet…
+Stop	Stopp
+Copying {0}	{0} wird kopiert
+Copying {0} to an image	{0} wird in ein Abbild kopiert
+Every sector is read once. Unreadable sectors are skipped and written as zeros, so a failing drive doesn't get stuck.	Jeder Sektor wird einmal gelesen. Unlesbare Sektoren werden übersprungen und als Nullen geschrieben, damit ein defektes Laufwerk nicht hängen bleibt.
+{0} of {1}{2}	{0} von {1}{2}
+ · {0} unreadable sectors skipped	· {0} unlesbare Sektoren übersprungen
+The copy stopped:\n\n{0}	Das Kopieren hat aufgehört:\n\n{0}
+{0} has been copied to {1}.{2}	{0} wurde nach {1} kopiert.{2}
+\n\n{0} unreadable sectors were skipped; the drive may be failing, so keep using the copy.	\n\n{0} unlesbare Sektoren wurden übersprungen; das Laufwerk ist vielleicht defekt, arbeiten Sie also mit der Kopie weiter.
+{0}\n\nScan the copy now?	{0}\n\nDie Kopie jetzt scannen?
+Previous Versions of {0}	Vorgängerversionen von {0}
+Looking for snapshots needs administrator rights	Die Suche nach Momentaufnahmen braucht Administratorrechte
+Look	Nachsehen
+No snapshots	Keine Momentaufnahmen
+{0} · newest {1}	{0} · neueste {1}
+Browse	Durchsuchen
+Choose a snapshot	Eine Momentaufnahme wählen
+Windows kept these copies of the drive. Pick one from before the files were deleted.	Windows hat diese Kopien des Laufwerks aufbewahrt. Wählen Sie eine von vor dem Löschen der Dateien.
+Save this scan	Diesen Scan speichern
+Saved. Open it again with "Open saved scan"{0}	Gespeichert. Öffnen Sie ihn wieder mit „Gespeicherten Scan öffnen“{0}
+to see these files or carry on scanning.	um diese Dateien zu sehen oder weiterzuscannen.
+The scan couldn't be saved:\n\n{0}	Der Scan konnte nicht gespeichert werden:\n\n{0}
+Snapshot	Momentaufnahme
+Open a saved scan	Einen gespeicherten Scan öffnen
+Opening this scan reads the drive, which needs administrator rights.	Das Öffnen dieses Scans liest das Laufwerk und braucht dafür Administratorrechte.
+That Previous Versions snapshot no longer exists. Windows removes old snapshots to make room.	Diese Momentaufnahme der Vorgängerversionen gibt es nicht mehr. Windows entfernt alte Momentaufnahmen, um Platz zu schaffen.
+The drive or image this scan was made from can't be opened ({0}):\n\n{1}	Das Laufwerk oder Abbild, aus dem dieser Scan stammt, kann nicht geöffnet werden ({0}):\n\n{1}
+This drive looks different from when the scan was saved (it may have been formatted, or it's another drive). Recovered files could be wrong. Open the scan anyway?	Dieses Laufwerk sieht anders aus als beim Speichern des Scans (vielleicht wurde es formatiert, oder es ist ein anderes Laufwerk). Wiederhergestellte Dateien könnten falsch sein. Den Scan trotzdem öffnen?
+The drive can't be read as it was when the scan was saved:\n\n{0}	Das Laufwerk kann nicht so gelesen werden, wie es beim Speichern des Scans war:\n\n{0}
+{1} (saved {0})	{1} (gespeichert {0})
+Settings · KUDURESCUE	Einstellungen · KUDURESCUE
+Appearance	Aussehen
+Same as Windows	Wie Windows
+Language	Sprache
+Recovering	Wiederherstellen
+Keep the original folders when recovering	Beim Wiederherstellen die ursprünglichen Ordner behalten
+Recover partial files too (marked "(PARTIAL)" in the name)	Auch teilweise Dateien wiederherstellen (im Namen mit „(PARTIAL)“ markiert)
+KUDURESCUE never writes to the drive it recovers from, and won't save recovered files there.	KUDURESCUE schreibt nie auf das Laufwerk, von dem es wiederherstellt, und speichert wiederhergestellte Dateien nicht dort.
+File Explorer	Datei-Explorer
+Add "Recover deleted files with KUDURESCUE" to drives' right-click menu	„Gelöschte Dateien mit KUDURESCUE wiederherstellen“ zum Rechtsklickmenü von Laufwerken hinzufügen
+For your Windows account only. On Windows 11 it's under "Show more options".	Nur für Ihr Windows-Konto. Unter Windows 11 steht es unter „Weitere Optionen anzeigen“.
+Updates	Updates
+Check for a new KUDURESCUE version when it starts	Beim Start nach einer neuen KUDURESCUE-Version suchen
+Only asks GitHub for the latest version number. Nothing is downloaded without asking.	Fragt GitHub nur nach der neuesten Versionsnummer. Ohne Nachfrage wird nichts heruntergeladen.
+About KUDURESCUE	Über KUDURESCUE
+Close	Schließen
+Version {0} · Get deleted files back	Version {0} · Gelöschte Dateien zurückholen
+Azeem, with Claude and	Azeem, with Claude and
+Made by	Made by
+Licence	Lizenz
+MIT · free and open source	MIT · frei und quelloffen
+View	Ansehen
+Source code	Quellcode
+Its own engine: reads the drive directly, never writes to it	Eigene Engine: liest das Laufwerk direkt, schreibt nie darauf
+Third-party	Drittanbieter
+Third-party notices	Hinweise zu Drittanbietern
+No recovery tool can bring back files whose space has been reused, files on SSDs that have already wiped them (TRIM), or files encrypted with Windows EFS. KUDURESCUE tells you which files are still there before you recover anything.	Kein Wiederherstellungsprogramm kann Dateien zurückholen, deren Platz wiederverwendet wurde, Dateien auf SSDs, die sie schon gelöscht haben (TRIM), oder mit Windows-EFS verschlüsselte Dateien. KUDURESCUE sagt Ihnen, welche Dateien noch da sind, bevor Sie etwas wiederherstellen.
+Check for updates	Nach Updates suchen
+Couldn't find any published version yet.	Es wurde noch keine veröffentlichte Version gefunden.
+KUDURESCUE {0} is available. Open the download page?	KUDURESCUE {0} ist verfügbar. Die Download-Seite öffnen?
+You have the latest version.	Sie haben die neueste Version.
+Couldn't check for updates. Check your internet connection and try again.	Konnte nicht nach Updates suchen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es noch einmal.
+Keep the original folders	Die ursprünglichen Ordner behalten
+Partly whole photos (JPEG, PNG) and Word, Excel and PowerPoint files also get a repaired copy next to them, "name (repaired)", that opens: the part of a photo that's left with the rest grey, or the text, sheets and slides that can still be read.	Teilweise erhaltene Fotos (JPEG, PNG) sowie Word-, Excel- und PowerPoint-Dateien bekommen zusätzlich eine reparierte Kopie daneben, „Name (repaired)“, die sich öffnen lässt: der erhaltene Teil eines Fotos mit dem Rest in Grau, oder der Text, die Tabellen und Folien, die noch lesbar sind.
+Name	Name
+Size	Größe
+Modified	Geändert
+Recovery chance	Chance auf Wiederherstellung
+Original folders	Ursprüngliche Ordner
+Search names	Namen durchsuchen
+Recycle Bin	Papierkorb
+All	Alle
+Any chance	Jede Chance
+{0} of {1} shown	{0} von {1} angezeigt
+No deleted files were found.	Es wurden keine gelöschten Dateien gefunden.
+Select a file to see it here.	Wählen Sie eine Datei, um sie hier zu sehen.
+Found {0} into the drive	Bei {0} im Laufwerk gefunden
+Was in {0}\\{1}	War in {0}\\{1}
+Deleted {0}	Gelöscht {0}
+Length: {0}	Länge: {0}
+Tick the files you want back	Haken Sie die Dateien an, die Sie zurückwollen
+{0} ticked · {1}	{0} angehakt · {1}
+Overwritten and encrypted files can't be recovered, so they can't be ticked.	Überschriebene und verschlüsselte Dateien können nicht wiederhergestellt und daher nicht angehakt werden.
+Tick all shown	Alle angezeigten anhaken
+Untick all	Alle Haken entfernen
+Recover…	Wiederherstellen…
+Recover {0}…	{0} wiederherstellen…
+Continue the Deep scan	Tiefensuche fortsetzen
+Back to files	Zurück zu den Dateien
+Browse…	Durchsuchen…
+Choose where to save the recovered files (on a different drive)	Wählen, wo die wiederhergestellten Dateien gespeichert werden (auf einem anderen Laufwerk)
+Where should the recovered files go?	Wohin sollen die wiederhergestellten Dateien?
+Choose a different drive from {0}, so the files you're rescuing aren't overwritten.	Wählen Sie ein anderes Laufwerk als {0}, damit die Dateien, die Sie retten, nicht überschrieben werden.
+Choose a folder on another drive, like a USB drive.	Wählen Sie einen Ordner auf einem anderen Laufwerk, etwa einem USB-Laufwerk.
+Enter a full folder path, like F:\\Recovered.	Geben Sie einen vollständigen Ordnerpfad ein, etwa F:\\Recovered.
+{0} can't be chosen: saving there could overwrite the files you're recovering.	{0} kann nicht gewählt werden: Speichern dort könnte die Dateien überschreiben, die Sie wiederherstellen.
+That folder name isn't valid.	Dieser Ordnername ist nicht gültig.
+Not enough space: {0} is needed, but {1} only has {2} free.	Nicht genug Platz: {0} werden gebraucht, aber {1} hat nur {2} frei.
+{0} has {1} free. {2} is needed.	{0} hat {1} frei. {2} werden gebraucht.
+Recover {0}{1}	{0} wiederherstellen{1}
+ to {0}	nach {0}
+Recovering {0} to {1}	{0} wird nach {1} wiederhergestellt
+Reading from {0} only. Nothing on it is changed.	Es wird nur von {0} gelesen. Darauf wird nichts verändert.
+File {0} of {1} · {2} of {3}	Datei {0} von {1} · {2} von {3}
+Stopped: {0} recovered	Gestoppt: {0} wiederhergestellt
+{0} recovered	{0} wiederhergestellt
+{0} saved to {1}	{0} in {1} gespeichert
+{0} only partly there: marked "(PARTIAL)" in the name. Parts may be damaged.	{0} nur teilweise da: im Namen mit „(PARTIAL)“ markiert. Teile können beschädigt sein.
+1 of them also has a repaired copy next to it, "(repaired)" in the name, that opens.	1 davon hat zusätzlich eine reparierte Kopie daneben, mit „(repaired)“ im Namen, die sich öffnen lässt.
+{0} of them also have a repaired copy next to them, "(repaired)" in the name, that open.	{0} davon haben zusätzlich eine reparierte Kopie daneben, mit „(repaired)“ im Namen, die sich öffnen lässt.
+{0} skipped (overwritten, encrypted, or partial with that option off).	{0} übersprungen (überschrieben, verschlüsselt oder teilweise, während diese Option aus ist).
+{0} damaged sectors on {1} couldn't be read; those parts were filled with zeros. The drive may be failing.	{0} beschädigte Sektoren auf {1} konnten nicht gelesen werden; diese Teile wurden mit Nullen gefüllt. Das Laufwerk ist vielleicht defekt.
+{0} couldn't be recovered:	{0} konnten nicht wiederhergestellt werden:
+…and {0} more.	…und {0} weitere.
+Open folder	Ordner öffnen
+Check the recovered files before deleting anything else.	Prüfen Sie die wiederhergestellten Dateien, bevor Sie etwas anderes löschen.
+Read only	Read only
+Not supported	Not supported
+{0} ran into a problem it couldn't get past, and has to close.	{0} ist auf ein Problem gestoßen, das es nicht lösen konnte, und muss sich schließen.
+{0} item	{0} Element
+{0} items	{0} Elemente
+{0} snapshot	{0} Momentaufnahme
+{0} snapshots	{0} Momentaufnahmen
+{0} file	{0} Datei
+{0} files	{0} Dateien
