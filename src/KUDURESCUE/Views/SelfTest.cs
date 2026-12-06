@@ -86,6 +86,7 @@ namespace Kudurescue.Views
                 Expect(main.DriveList.First(d => d.Letter == _drive).IsNtfs, "the test drive is NTFS");
             });
             Step("Main window: scan, pick files, recover", () => ScanThroughUi(main));
+            Step("Drives with no letter: a Mac memory card and the test drive's own disk", () => NoLetterRound(main));
             Step("Recycle Bin", RecycleBinCheck); // writes to the test drive, so it comes after every recovery from it
             Step("Previous Versions snapshot", SnapshotRound);
             Step("Right-click menu on drives", () =>
@@ -717,6 +718,95 @@ namespace Kudurescue.Views
             while (main.Step != 2 && DateTime.UtcNow < until) Pump();
             Expect(main.Step == 2, "results shown after a Deep scan");
             _log.AppendLine($"      Deep scan through the screens: {main.Results.Files.Count} files");
+        }
+
+        /// <summary>Waits for the results of a scan started from the screens (the drives page is shown first).</summary>
+        private static void WaitForResults(MainWindow main, string what)
+        {
+            var until = DateTime.UtcNow.AddSeconds(120);
+            while (main.Step != 2 && DateTime.UtcNow < until) Pump();
+            Pump();
+            Expect(main.Step == 2, "results shown for " + what);
+        }
+
+        /// <summary>
+        /// A memory card formatted on a Mac: a disk whose Mac OS Extended drive Windows gives no letter. It's listed, opened
+        /// through the screens and its deleted files recovered. Then the test drive's own disk is opened whole, and saving to
+        /// the test drive (a drive on that disk) is refused.
+        /// </summary>
+        private static void NoLetterRound(MainWindow main)
+        {
+            var vhd = Path.Combine(_temp, "kudurescue-mac.vhd");
+            Diskpart($"create vdisk file=\"{vhd}\" maximum=16 type=fixed");
+            var image = Path.Combine(_temp, "mac-stick.img");
+            var made = HfsPlusSample.Write(image);
+            var bytes = File.ReadAllBytes(image);
+            using (var file = new FileStream(vhd, FileMode.Open, FileAccess.Write)) file.Write(bytes, 0, bytes.Length); // a fixed VHD starts with the disk itself
+            Diskpart($"select vdisk file=\"{vhd}\"", "attach vdisk");
+            try
+            {
+                DiskDetails mac = null;
+                var until = DateTime.UtcNow.AddSeconds(30);
+                while (mac == null && DateTime.UtcNow < until)
+                {
+                    mac = Disks.List().FirstOrDefault(d => d.Size >= 15L << 20 && d.Size <= 17L << 20 && d.Letters.Count == 0);
+                    if (mac == null) Thread.Sleep(250);
+                }
+                Expect(mac != null, "the Mac card's disk is listed, with no letter: " + string.Join("; ", Disks.List().Select(d => d.Title)));
+                _log.AppendLine("      " + mac.Title);
+
+                main.ShowDrives();
+                Pump();
+                main.OpenImage(mac.Path, false, mac.Name);
+                WaitForResults(main, "the Mac card");
+                var results = main.Results;
+                Expect(results.Volume?.FormatName == "Mac OS Extended", "read as Mac OS Extended, not " + results.Volume?.FormatName);
+                var wanted = results.Files.Where(f => made.Recoverable.ContainsKey(f.RelativePath)).ToList();
+                Expect(wanted.Count == made.Recoverable.Count, $"{made.Recoverable.Count} deleted files found, got {wanted.Count}: " + string.Join(", ", results.Files.Select(f => f.RelativePath)));
+                results.TickAll(wanted, true);
+                main.ShowRecoverPage();
+                Pump();
+                var dest = Path.Combine(_temp, "from-mac");
+                results.Destination = dest;
+                Expect(results.CheckDestination() == null, "a folder on another disk is accepted: " + results.CheckDestination());
+                Screenshots.All("Mac card with no letter");
+                var task = results.StartRecovery();
+                until = DateTime.UtcNow.AddSeconds(120);
+                while (!task.IsCompleted && DateTime.UtcNow < until) Pump();
+                Pump();
+                Expect(results.LastResult != null && results.LastResult.Recovered == wanted.Count, $"{wanted.Count} recovered, got {results.LastResult?.Recovered}");
+                foreach (var pair in made.Recoverable)
+                {
+                    var path = Path.Combine(dest, pair.Key);
+                    if (!File.Exists(path)) path = Path.Combine(dest, Path.GetFileName(pair.Key));
+                    Expect(File.Exists(path) && File.ReadAllBytes(path).SequenceEqual(pair.Value), pair.Key + " recovered byte for byte");
+                }
+            }
+            finally
+            {
+                main.ShowDrives();
+                Pump();
+                Diskpart($"select vdisk file=\"{vhd}\"", "detach vdisk");
+            }
+
+            // The test drive's own disk, opened whole: its drive (with a letter) can't be saved to.
+            var own = Disks.DisksOf(@"\\.\" + _drive);
+            Expect(own.Count == 1, "the test drive is on one disk");
+            var disk = Disks.List().FirstOrDefault(d => d.Number == own[0]);
+            Expect(disk != null && disk.Letters.Contains(_drive), "its disk is listed with the letter " + _drive);
+            Expect(Disks.IsOnDisk(_drive + @"\Recovered", own[0]) && !Disks.IsOnDisk(_temp, own[0]), "which disk a folder is on");
+            main.OpenImage(disk.Path, false, disk.Name);
+            WaitForResults(main, "the test drive's disk");
+            var onDisk = main.Results;
+            onDisk.TickAll(onDisk.Files.Where(f => f.CanRecover).Take(1), true);
+            main.ShowRecoverPage();
+            Pump();
+            onDisk.Destination = _drive + @"\Recovered";
+            Expect(onDisk.CheckDestination() != null, "saving to a drive on the scanned disk is refused");
+            onDisk.Destination = Path.Combine(_temp, "from-disk");
+            Expect(onDisk.CheckDestination() == null, "a folder on another disk is accepted: " + onDisk.CheckDestination());
+            main.ShowDrives();
+            Pump();
         }
 
         // ================================================================== images, saved scans, snapshots

@@ -1,6 +1,7 @@
 # KUDURESCUE
 
-Get deleted files back on Windows (NTFS, FAT32, exFAT, Deep scan, disk images, Previous Versions).
+Get deleted files back on Windows (NTFS, FAT32, exFAT, Mac OS Extended, Deep scan, disk images, drives with no letter,
+Previous Versions).
 Part of the KUDU family of free, open-source (MIT) Windows apps by Azeem Bukhari.
 
 ## Working with Azeem (the owner)
@@ -46,6 +47,23 @@ out\KUDURESCUE\KUDURESCUE.exe --self-test        (Windows only; needs administra
 - `Core/Previews.cs`: `FoundStream` reads a found file in place from any position (no copy anywhere); `MediaInfo` (MP3, M4A/MP4,
   FLAC, WAV, Ogg/Opus) and `OfficeText`. `Views/RichPreview.cs`: a still from a video (Media Foundation, from memory) and the
   first page of a PDF (Windows' PDF reader, via Microsoft.Windows.SDK.Contracts). Previews never write to any drive.
+
+## Mac drives and drives with no letter (1.7)
+
+- `Core/HfsPlus.cs`: Mac OS Extended (HFS+/HFSX, big-endian). Deleted files come from catalog leaf nodes the node map
+  marks unused and from copies of leaf nodes in the journal (512-byte steps); the latest record per file ID wins, files
+  still in the catalog never count, folders are named from live then old records. Data from the record's 8 extents, then
+  extents records (overflow file and old copies), else a missing run and a note. Files the Mac keeps compressed, hard
+  links and symlinks are left out. `IFreeSpace` from the allocation file, so Deep scan searches only free blocks.
+- APFS is recognised (`HfsPlusVolume.LooksApfs`) and sent to Deep scan (`DriveImages.Apfs`); GPT partition names are shown.
+- `Core/HfsPlusSample.cs` builds a journaled Mac drive with deleted files for the tests and the self-test (Mac drives
+  can't be made on Windows); hfsprogs' `fsck.hfsplus -n` accepts it apart from the unused node kept on purpose. The tests
+  also read dfvfs' real HFS+, APFS and GPT images (`tests/KUDURESCUE.Tests/Samples.cs`, SHA-256 pinned, `samples-cache`
+  never committed).
+- `Core/Disks.cs`: every `\\.\PhysicalDriveN` with its make, size and the letters on it (IOCTL_VOLUME_GET_VOLUME_DISK_EXTENTS);
+  "Drives with no letter…" (`MainWindow.OpenDisk`, admin, `--disks` after restarting) opens one through `OpenImage` like
+  an image (`DriveImages.OpenFile` knows disk paths, `VolumeDevice.OpenPath`). When a whole disk is scanned, no folder on
+  any of its drives can be saved to (`Disks.IsOnDisk`, `ResultsView` `_scannedDisk`; unknown local places count as on it).
 
 ## Other languages (1.4)
 

@@ -393,3 +393,22 @@ Not supported	Not supported
 {0} snapshots	{0} snapshot-கள்
 {0} file	{0} கோப்பு
 {0} files	{0} கோப்புகள்
+{0} can't be opened: {1}	{0} ஐத் திறக்க முடியவில்லை: {1}
+no drive letter	டிரைவ் எழுத்து இல்லை
+Windows is on it	Windows இதில் உள்ளது
+Disk {0}	வட்டு {0}
+This drive isn't formatted as Mac OS Extended.	இந்த டிரைவ் Mac OS Extended ஆக வடிவமைக்கப்படவில்லை.
+The start of this Mac OS Extended drive is damaged.	இந்த Mac OS Extended டிரைவின் தொடக்கம் சேதமடைந்துள்ளது.
+This Mac OS Extended drive's list of files can't be found.	இந்த Mac OS Extended டிரைவின் கோப்புப் பட்டியலைக் கண்டுபிடிக்க முடியவில்லை.
+This Mac OS Extended drive's list of files is damaged.	இந்த Mac OS Extended டிரைவின் கோப்புப் பட்டியல் சேதமடைந்துள்ளது.
+This file was stored in many pieces and where the last ones were is no longer known, so its end is missing.	இந்தக் கோப்பு பல துண்டுகளாகச் சேமிக்கப்பட்டிருந்தது; கடைசித் துண்டுகள் எங்கிருந்தன என்பது இப்போது தெரியவில்லை, அதனால் அதன் முடிவு காணவில்லை.
+APFS (Mac)	APFS (Mac)
+Mac OS Extended (case-sensitive)	Mac OS Extended (பெரிய-சிறிய எழுத்து வேறுபாடு)
+Mac OS Extended	Mac OS Extended
+This drive uses APFS, the format Macs have used since 2017. Its deleted files can be found with Deep scan, which looks for them by what's inside them.	இந்த டிரைவ் APFS ஐப் பயன்படுத்துகிறது, 2017 முதல் Mac-களின் வடிவம். இதில் நீக்கப்பட்ட கோப்புகளை ஆழ்ந்த ஸ்கேன் கண்டுபிடிக்கும், அது அவற்றை உள்ளடக்கத்தை வைத்துத் தேடுகிறது.
+Drives with no letter…	எழுத்து இல்லாத டிரைவ்கள்…
+Reading a drive with no letter needs administrator rights. Restart KUDURESCUE as administrator?	எழுத்து இல்லாத டிரைவைப் படிக்க நிர்வாகி உரிமைகள் தேவை. KUDURESCUE ஐ நிர்வாகியாக மீண்டும் தொடங்கவா?
+No disks were found.	வட்டுகள் எதுவும் கிடைக்கவில்லை.
+Drives with no letter	எழுத்து இல்லாத டிரைவ்கள்
+Memory cards and USB sticks formatted on a Mac or a camera may get no letter in Windows. Choose the disk; if it has several partitions, you'll choose one next.	Mac அல்லது கேமராவில் வடிவமைக்கப்பட்ட நினைவக அட்டைகள், USB ஸ்டிக்குகளுக்கு Windows இல் எழுத்து கிடைக்காமல் போகலாம். வட்டைத் தேர்வுசெய்யுங்கள்; அதில் பல பகிர்வுகள் இருந்தால், அடுத்து ஒன்றைத் தேர்வுசெய்வீர்கள்.
+That folder is on the disk being scanned: saving there could overwrite the files you're recovering.	அந்தக் கோப்புறை ஸ்கேன் செய்யப்படும் வட்டில் உள்ளது: அங்கே சேமித்தால் நீங்கள் மீட்கும் கோப்புகள் மேலெழுதப்படலாம்.

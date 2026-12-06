@@ -25,7 +25,9 @@
 - **Four simple steps**: choose a drive → scan → pick files → recover.
 - **Quick scan** finds recently deleted files **with their names and original folders**, usually in a minute or two, on:
   - **NTFS** drives (the normal Windows format), by reading the drive's file index (MFT);
-  - **FAT32, FAT16 and exFAT** drives (memory cards, USB sticks, cameras and phones), by reading their folders, including folders that were deleted too.
+  - **FAT32, FAT16 and exFAT** drives (memory cards, USB sticks, cameras and phones), by reading their folders, including folders that were deleted too;
+  - **Mac OS Extended** drives (memory cards, USB sticks and disks formatted on a Mac), by reading older copies of the drive's list of files that are still on it.
+- **Drives with no letter**: Windows gives no letter to a drive it can't read, such as a memory card formatted on a Mac. *Drives with no letter…* lists every disk in the PC, so you can choose it (and the partition on it) and scan it all the same. Mac drives in the newer APFS format are searched with Deep scan.
 - **Deep scan** for formatted, damaged or unreadable drives: finds files **by their contents**, block by block. It searches only the free space when the drive's format can still be read (that's where deleted files are), or the whole drive when it can't. It recognises photos (JPEG, PNG, GIF, BMP, TIFF and camera RAW, HEIC, WebP), videos (MP4, MOV, AVI, MKV, WebM, 3GP), documents (PDF, Word, Excel, PowerPoint old and new, RTF, OpenDocument), music (MP3, WAV, M4A, FLAC, Ogg, Opus), archives (ZIP, 7Z, RAR, GZ), email and contacts (Outlook PST and MSG, VCF, ICS), design (PSD, SVG, DWG), data (SQLite, EPUB, HTML) and programs (EXE, DLL, APK, JAR, fonts). For most types it works out exactly where the file ends from its internal structure; when it can't, the file runs up to the next file found and is marked **Probably**. Names and folders aren't kept by a format, so files are named by type ("Photo 0001.jpg") and grouped in folders by type.
 - **An honest recovery chance for every file**, worked out before you recover anything:
   - **Excellent**: every part of the file is still on the drive.
@@ -56,6 +58,8 @@ When Windows deletes a file it only marks its entry in the drive's index (the MF
 
 On FAT32 and exFAT drives, a deleted file's entry keeps its name, size and first cluster. exFAT also records whether the file was stored in one piece, so those files come back exactly; for files stored in pieces, KUDURESCUE follows the map of pieces when it's still there. On FAT32 the map is always cleared, so files are read from consecutive clusters, which is right for most files on memory cards. Two more FAT32 details are handled: Windows overwrites the first letter of a deleted file's short name (KUDURESCUE gets it back from the long name), and on large FAT32 drives it clears half of the file's start position (KUDURESCUE works it out from what fits and from the file's contents, and marks it **Probably** when it can't be sure).
 
+On Mac OS Extended drives, deleting a file takes it out of the drive's list of files, but the drive keeps a record of recent changes (its journal), and older copies of parts of that list stay there and in parts no longer used. They still say where each file's pieces are, so deleted files come back with their names and folders. A file stored in more than eight pieces may have lost where its last pieces were; it's then marked **Partial**.
+
 KUDURESCUE has its own recovery engine and doesn't need any other program.
 
 ## What no recovery tool can do
@@ -79,7 +83,7 @@ Requires Windows 10 or 11 (the .NET Framework 4.8 it uses is already part of Win
 
 ## Administrator rights
 
-Reading a drive directly needs administrator rights. KUDURESCUE starts normally and asks Windows for them only when you start a scan. Copying a drive, opening a saved scan of a drive and looking for Previous Versions need them too. Showing the Recycle Bin and opening drive images don't.
+Reading a drive directly needs administrator rights. KUDURESCUE starts normally and asks Windows for them only when you start a scan. Copying a drive, opening a drive with no letter, opening a saved scan of a drive and looking for Previous Versions need them too. Showing the Recycle Bin and opening drive images don't.
 
 ## Privacy
 
@@ -95,7 +99,7 @@ dotnet build src/KUDURESCUE/KUDURESCUE.csproj -c Release -o out/KUDURESCUE
 out\KUDURESCUE\KUDURESCUE.exe --self-test
 ```
 
-The tests build small NTFS, FAT32 and exFAT drive images, disk images with MBR and GPT partition tables, and fixed and dynamic VHD files byte by byte (intact, overwritten, partly reused, fragmented, sparse, compressed, split and encrypted files, deleted long and short names, deleted folders, torn records and lost folders) and check the engine against them. `--self-test` needs administrator rights: it creates small virtual drives (VHD) formatted as NTFS, FAT32 and exFAT, writes files to them, deletes them, recovers them with the real engine and compares every byte, runs a Deep scan after deleting and again after formatting a drive, copies a drive to an image and recovers from the copy, opens real fixed and dynamic VHD files with partition tables, saves and reopens a scan, takes a real Previous Versions snapshot and recovers a file deleted after it, checks the Recycle Bin reader, opens every screen in both themes, writes `self-test.log` and exits. To build the installer, install [Inno Setup 6](https://jrsoftware.org/isinfo.php) and compile `installer/KUDURESCUE.iss`.
+The tests build small NTFS, FAT32, exFAT and Mac OS Extended drive images, disk images with MBR and GPT partition tables, and fixed and dynamic VHD files byte by byte (intact, overwritten, partly reused, fragmented, sparse, compressed, split and encrypted files, deleted long and short names, deleted folders, torn records and lost folders) and check the engine against them; they also read real Mac OS Extended, APFS and GPT disk images from the [dfvfs](https://github.com/log2timeline/dfvfs) project (Apache-2.0), downloaded into `tests/KUDURESCUE.Tests/samples-cache` at a fixed version and checked by SHA-256. `--self-test` needs administrator rights: it creates small virtual drives (VHD) formatted as NTFS, FAT32 and exFAT, writes files to them, deletes them, recovers them with the real engine and compares every byte, runs a Deep scan after deleting and again after formatting a drive, copies a drive to an image and recovers from the copy, opens real fixed and dynamic VHD files with partition tables, opens a Mac memory card with no drive letter and recovers its deleted files, refuses to save onto a drive of the disk being scanned, saves and reopens a scan, takes a real Previous Versions snapshot and recovers a file deleted after it, checks the Recycle Bin reader, opens every screen in both themes, writes `self-test.log` and exits. To build the installer, install [Inno Setup 6](https://jrsoftware.org/isinfo.php) and compile `installer/KUDURESCUE.iss`.
 
 
 ### Shared code

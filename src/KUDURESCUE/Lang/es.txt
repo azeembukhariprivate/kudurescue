@@ -393,3 +393,22 @@ Not supported	Not supported
 {0} snapshots	{0} instantáneas
 {0} file	{0} archivo
 {0} files	{0} archivos
+{0} can't be opened: {1}	No se puede abrir {0}: {1}
+no drive letter	sin letra de unidad
+Windows is on it	Windows está en él
+Disk {0}	Disco {0}
+This drive isn't formatted as Mac OS Extended.	Esta unidad no tiene formato Mac OS Extended.
+The start of this Mac OS Extended drive is damaged.	El principio de esta unidad Mac OS Extended está dañado.
+This Mac OS Extended drive's list of files can't be found.	No se encuentra la lista de archivos de esta unidad Mac OS Extended.
+This Mac OS Extended drive's list of files is damaged.	La lista de archivos de esta unidad Mac OS Extended está dañada.
+This file was stored in many pieces and where the last ones were is no longer known, so its end is missing.	Este archivo estaba guardado en muchos trozos y ya no se sabe dónde estaban los últimos, así que le falta el final.
+APFS (Mac)	APFS (Mac)
+Mac OS Extended (case-sensitive)	Mac OS Extended (distingue mayúsculas)
+Mac OS Extended	Mac OS Extended
+This drive uses APFS, the format Macs have used since 2017. Its deleted files can be found with Deep scan, which looks for them by what's inside them.	Esta unidad usa APFS, el formato de los Mac desde 2017. Sus archivos borrados se pueden encontrar con el Análisis profundo, que los busca por lo que contienen.
+Drives with no letter…	Unidades sin letra…
+Reading a drive with no letter needs administrator rights. Restart KUDURESCUE as administrator?	Leer una unidad sin letra necesita permisos de administrador. ¿Reiniciar KUDURESCUE como administrador?
+No disks were found.	No se encontró ningún disco.
+Drives with no letter	Unidades sin letra
+Memory cards and USB sticks formatted on a Mac or a camera may get no letter in Windows. Choose the disk; if it has several partitions, you'll choose one next.	Las tarjetas de memoria y memorias USB formateadas en un Mac o una cámara pueden quedarse sin letra en Windows. Elija el disco; si tiene varias particiones, elegirá una después.
+That folder is on the disk being scanned: saving there could overwrite the files you're recovering.	Esa carpeta está en el disco que se analiza: guardar ahí podría sobrescribir los archivos que está recuperando.

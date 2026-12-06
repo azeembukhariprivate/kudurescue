@@ -105,26 +105,9 @@ namespace Kudurescue.Core
                 using (var handle = Native.CreateFile(@"\\.\" + details.Letter, 0, Native.FILE_SHARE_READ | Native.FILE_SHARE_WRITE, IntPtr.Zero, Native.OPEN_EXISTING, 0, IntPtr.Zero))
                 {
                     if (handle.IsInvalid) return;
-
-                    var device = Query(handle, 0, 1024); // StorageDeviceProperty
-                    if (device != null && device.Length >= 32)
-                    {
-                        var bus = BitConverter.ToInt32(device, 28);
-                        var productOffset = BitConverter.ToInt32(device, 16);
-                        details.Product = ReadString(device, productOffset);
-                        switch (bus)
-                        {
-                            case 7: details.Kind = DriveKind.Usb; break;            // BusTypeUsb
-                            case 0xC: case 0xD: details.Kind = DriveKind.MemoryCard; break; // BusTypeSd, BusTypeMmc
-                            case 0xE: case 0xF: details.Kind = DriveKind.Virtual; break;   // BusTypeVirtual, BusTypeFileBackedVirtual
-                        }
-                    }
-
-                    if (details.Kind == DriveKind.InternalHdd)
-                    {
-                        var seek = Query(handle, 7, 12); // StorageDeviceSeekPenaltyProperty
-                        if (seek != null && seek.Length >= 9 && seek[8] == 0) details.Kind = DriveKind.InternalSsd;
-                    }
+                    var (product, kind) = Ask(handle, removable);
+                    details.Product = product;
+                    details.Kind = kind;
                     var trim = Query(handle, 8, 12); // StorageDeviceTrimProperty
                     details.Trim = trim != null && trim.Length >= 9 && trim[8] != 0;
                 }
@@ -133,6 +116,32 @@ namespace Kudurescue.Core
             {
                 // Not on Windows, or the device doesn't answer: keep the simple guess.
             }
+        }
+
+        /// <summary>A drive's or disk's make and model and what kind of device it is (USB, SD card, SSD, hard disk).</summary>
+        internal static (string Product, DriveKind Kind) Ask(Microsoft.Win32.SafeHandles.SafeFileHandle handle, bool removable)
+        {
+            var kind = removable ? DriveKind.Usb : DriveKind.InternalHdd;
+            string product = null;
+            var device = Query(handle, 0, 1024); // StorageDeviceProperty
+            if (device != null && device.Length >= 32)
+            {
+                var bus = BitConverter.ToInt32(device, 28);
+                var productOffset = BitConverter.ToInt32(device, 16);
+                product = ReadString(device, productOffset);
+                switch (bus)
+                {
+                    case 7: kind = DriveKind.Usb; break;            // BusTypeUsb
+                    case 0xC: case 0xD: kind = DriveKind.MemoryCard; break; // BusTypeSd, BusTypeMmc
+                    case 0xE: case 0xF: kind = DriveKind.Virtual; break;   // BusTypeVirtual, BusTypeFileBackedVirtual
+                }
+            }
+            if (kind == DriveKind.InternalHdd)
+            {
+                var seek = Query(handle, 7, 12); // StorageDeviceSeekPenaltyProperty
+                if (seek != null && seek.Length >= 9 && seek[8] == 0) kind = DriveKind.InternalSsd;
+            }
+            return (product, kind);
         }
 
         /// <summary>Asks a drive for some of its details.</summary>

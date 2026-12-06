@@ -393,3 +393,22 @@ Not supported	Not supported
 {0} snapshots	{0} സ്നാപ്ഷോട്ടുകൾ
 {0} file	{0} ഫയൽ
 {0} files	{0} ഫയലുകൾ
+{0} can't be opened: {1}	{0} തുറക്കാനാകില്ല: {1}
+no drive letter	ഡ്രൈവ് അക്ഷരമില്ല
+Windows is on it	Windows ഇതിലാണ്
+Disk {0}	ഡിസ്ക് {0}
+This drive isn't formatted as Mac OS Extended.	ഈ ഡ്രൈവ് Mac OS Extended ആയി ഫോർമാറ്റ് ചെയ്തതല്ല.
+The start of this Mac OS Extended drive is damaged.	ഈ Mac OS Extended ഡ്രൈവിന്റെ തുടക്കം കേടായിരിക്കുന്നു.
+This Mac OS Extended drive's list of files can't be found.	ഈ Mac OS Extended ഡ്രൈവിലെ ഫയലുകളുടെ പട്ടിക കണ്ടെത്താനാകുന്നില്ല.
+This Mac OS Extended drive's list of files is damaged.	ഈ Mac OS Extended ഡ്രൈവിലെ ഫയലുകളുടെ പട്ടിക കേടായിരിക്കുന്നു.
+This file was stored in many pieces and where the last ones were is no longer known, so its end is missing.	ഈ ഫയൽ പല കഷണങ്ങളായാണ് സൂക്ഷിച്ചിരുന്നത്, അവസാന കഷണങ്ങൾ എവിടെയായിരുന്നു എന്ന് ഇപ്പോൾ അറിയില്ല, അതിനാൽ അതിന്റെ അവസാനം കാണാനില്ല.
+APFS (Mac)	APFS (Mac)
+Mac OS Extended (case-sensitive)	Mac OS Extended (വലിയ-ചെറിയ അക്ഷരങ്ങൾ വേറെ)
+Mac OS Extended	Mac OS Extended
+This drive uses APFS, the format Macs have used since 2017. Its deleted files can be found with Deep scan, which looks for them by what's inside them.	ഈ ഡ്രൈവ് APFS ഉപയോഗിക്കുന്നു, 2017 മുതൽ Mac-കളുടെ ഫോർമാറ്റ്. ഇതിലെ മായ്ച്ച ഫയലുകൾ ആഴത്തിലുള്ള സ്കാൻ കൊണ്ട് കണ്ടെത്താം, അത് അവയുടെ ഉള്ളടക്കം നോക്കി തിരയുന്നു.
+Drives with no letter…	അക്ഷരമില്ലാത്ത ഡ്രൈവുകൾ…
+Reading a drive with no letter needs administrator rights. Restart KUDURESCUE as administrator?	അക്ഷരമില്ലാത്ത ഡ്രൈവ് വായിക്കാൻ അഡ്മിനിസ്ട്രേറ്റർ അവകാശം വേണം. KUDURESCUE അഡ്മിനിസ്ട്രേറ്ററായി വീണ്ടും തുടങ്ങണോ?
+No disks were found.	ഡിസ്കുകളൊന്നും കണ്ടെത്തിയില്ല.
+Drives with no letter	അക്ഷരമില്ലാത്ത ഡ്രൈവുകൾ
+Memory cards and USB sticks formatted on a Mac or a camera may get no letter in Windows. Choose the disk; if it has several partitions, you'll choose one next.	Mac-ലോ ക്യാമറയിലോ ഫോർമാറ്റ് ചെയ്ത മെമ്മറി കാർഡുകൾക്കും USB സ്റ്റിക്കുകൾക്കും Windows-ൽ അക്ഷരം കിട്ടിയെന്നു വരില്ല. ഡിസ്ക് തിരഞ്ഞെടുക്കുക; അതിൽ പല പാർട്ടീഷനുകളുണ്ടെങ്കിൽ അടുത്തതായി ഒന്ന് തിരഞ്ഞെടുക്കാം.
+That folder is on the disk being scanned: saving there could overwrite the files you're recovering.	ആ ഫോൾഡർ സ്കാൻ ചെയ്യുന്ന ഡിസ്കിലാണ്: അവിടെ സേവ് ചെയ്താൽ നിങ്ങൾ വീണ്ടെടുക്കുന്ന ഫയലുകൾ മാഞ്ഞുപോയേക്കാം.

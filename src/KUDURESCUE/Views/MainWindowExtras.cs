@@ -58,9 +58,35 @@ namespace Kudurescue.Views
             if (path != null) OpenImage(path, null);
         }
 
-        /// <summary>Opens a drive image, lets the user pick a partition when there are several, and scans it.</summary>
-        public void OpenImage(string path, bool? deep)
+        /// <summary>
+        /// Opens a whole disk, for drives Windows gives no letter: a memory card or USB stick formatted on a Mac or a
+        /// camera. The disk is then opened like a drive image (a partition chosen, then scanned).
+        /// </summary>
+        internal void OpenDisk()
         {
+            if (!Admin.IsAdmin)
+            {
+                if (Dialogs.Confirm(this, "Reading a drive with no letter needs administrator rights. Restart KUDURESCUE as administrator?") &&
+                    Admin.RestartElevated(new[] { "--disks" }))
+                    Close();
+                return;
+            }
+            var disks = Disks.List().OrderBy(d => d.IsSystem).ThenBy(d => d.Letters.Count).ThenBy(d => d.Number).ToList();
+            if (disks.Count == 0)
+            {
+                Dialogs.Error(this, "No disks were found.");
+                return;
+            }
+            var disk = Choose("Drives with no letter",
+                "Memory cards and USB sticks formatted on a Mac or a camera may get no letter in Windows. Choose the disk; if it has several partitions, you'll choose one next.",
+                disks, d => d.Title);
+            if (disk != null) OpenImage(disk.Path, null, disk.Name);
+        }
+
+        /// <summary>Opens a drive image (or a whole disk), lets the user pick a partition when there are several, and scans it.</summary>
+        public void OpenImage(string path, bool? deep, string shownName = null)
+        {
+            var name = shownName ?? Path.GetFileName(path);
             IBlockDevice device;
             List<ImagePart> parts;
             try
@@ -79,8 +105,8 @@ namespace Kudurescue.Views
             else if (parts.Count == 1) part = parts[0];
             else
             {
-                part = Choose("Choose a partition", $"{Path.GetFileName(path)} holds {parts.Count} partitions. Which one were the files on?",
-                    parts, p => p.Title);
+                part = Choose("Choose a partition", Lang.T("{0} holds {1} partitions. Which one were the files on?", name, parts.Count),
+                    parts.OrderBy(p => p.Format.StartsWith("Mac") || p.Format == DriveImages.Apfs ? 0 : 1).ThenBy(p => p.Index).ToList(), p => p.Title);
                 if (part == null) { device.Dispose(); return; }
             }
             if (part.Format == "BitLocker")
@@ -91,9 +117,9 @@ namespace Kudurescue.Views
             }
 
             var volumeDevice = part.Offset == 0 && part.Length >= device.Length ? device
-                : new OffsetDevice(device, part.Offset, part.Length, $"{Path.GetFileName(path)} (partition {part.Index})", true);
-            var label = Path.GetFileName(path) + (parts.Count > 1 ? $" · partition {part.Index}" : string.Empty);
-            var useDeep = deep ?? (part.Format == "Unknown" || _deep);
+                : new OffsetDevice(device, part.Offset, part.Length, $"{name} (partition {part.Index})", true);
+            var label = name + (parts.Count > 1 ? $" · partition {part.Index}" : string.Empty);
+            var useDeep = deep ?? (part.Format == "Unknown" || part.Format == DriveImages.Apfs || _deep);
             _source = new ScanSource { ImagePath = path, PartOffset = part.Offset, PartLength = volumeDevice == device ? 0 : part.Length };
             BeginScan(label, useDeep, volumeDevice);
         }
@@ -363,7 +389,7 @@ namespace Kudurescue.Views
                 if (!string.IsNullOrEmpty(saved.ImagePath))
                 {
                     var image = DriveImages.OpenFile(saved.ImagePath);
-                    device = saved.PartLength > 0 ? new OffsetDevice(image, saved.PartOffset, saved.PartLength, Path.GetFileName(saved.ImagePath), true) : image;
+                    device = saved.PartLength > 0 ? new OffsetDevice(image, saved.PartOffset, saved.PartLength, image is VolumeDevice ? image.Name : Path.GetFileName(saved.ImagePath), true) : image;
                 }
                 else device = VolumeDevice.Open(saved.Drive);
             }
@@ -394,7 +420,8 @@ namespace Kudurescue.Views
         /// <summary>Shows a saved scan (a deep scan that didn't finish can go on).</summary>
         private void ShowSaved(SavedScan saved, IVolume volume)
         {
-            var label = saved.Drive ?? Path.GetFileName(saved.ImagePath ?? string.Empty);
+            var disk = Disks.NumberOf(saved.ImagePath);
+            var label = saved.Drive ?? (disk >= 0 ? Disks.NameOf(disk) : Path.GetFileName(saved.ImagePath ?? string.Empty));
             if (_scan != null) { _timer?.Stop(); _scan.Stop(); _scan.Volume?.Dispose(); _scan = null; }
             if (volume is DeepVolume deep)
             {

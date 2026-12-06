@@ -194,9 +194,11 @@ namespace Kudurescue.Views
             foreach (var d in _drives) list.Children.Add(DriveCard(d));
             if (_drives.Count == 0) list.Children.Add(Ui.Subtle("No drives were found.", 13));
 
-            var images = Ui.Row(
-                Ui.Button("Open a drive image…", "IconFile", click: (s, e) => OpenImage()),
-                Ui.Button("Copy a failing drive first…", "IconDrive", "GhostButton", (s, e) => CopyDrive()).Margin(8, 0, 0, 0));
+            // A wrapping row: three buttons don't always fit side by side (narrow windows, longer words in other languages).
+            var images = new WrapPanel();
+            images.Children.Add(Ui.Button("Open a drive image…", "IconFile", click: (s, e) => OpenImage()).Margin(0, 0, 8, 8));
+            images.Children.Add(Ui.Button("Copy a failing drive first…", "IconDrive", "GhostButton", (s, e) => CopyDrive()).Margin(0, 0, 8, 8));
+            images.Children.Add(Ui.Button("Drives with no letter…", "IconDrive", "GhostButton", (s, e) => OpenDisk()).Margin(0, 0, 8, 8));
             var left = Ui.Card(Ui.Column(
                 Ui.Text("Where were the files?", 18, bold: true),
                 Ui.Subtle("Choose the drive the files were deleted from. KUDURESCUE only reads it; nothing on it is changed.", 12.5).Margin(0, 3, 0, 14),
@@ -578,7 +580,8 @@ namespace Kudurescue.Views
         {
             var drive = _drive?.Letter ?? _scan?.Drive ?? "C:";
             if (_scan != null && volume == _scan.Volume) drive = _scan.Drive;
-            _results = new ResultsView(this, files, volume, drive, title, recycleBin);
+            var disk = recycleBin || _source == null ? -1 : Disks.NumberOf(_source.ImagePath);
+            _results = new ResultsView(this, files, volume, drive, title, recycleBin, disk);
             if (volume is DeepVolume dv && !dv.Finished && _scan != null && _scan.Volume == dv)
             {
                 _results.Resume = () =>

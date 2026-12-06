@@ -116,10 +116,13 @@ namespace Kudurescue.Views
         private Button _recoverButton;
         /// <summary>Stops recovering (null when it isn't).</summary>
         private CancellationTokenSource _cancel;
+        /// <summary>The whole disk scanned (a drive with no letter), or -1: none of its drives may be saved to.</summary>
+        private readonly int _scannedDisk;
 
         /// <summary>Makes the results for these files.</summary>
-        public ResultsView(MainWindow main, List<FoundFile> files, IVolume volume, string drive, string title, bool recycleBin)
+        public ResultsView(MainWindow main, List<FoundFile> files, IVolume volume, string drive, string title, bool recycleBin, int scannedDisk = -1)
         {
+            _scannedDisk = scannedDisk;
             _main = main;
             _files = files;
             _volume = volume;
@@ -192,9 +195,13 @@ namespace Kudurescue.Views
         /// <summary>Set when a stopped Deep scan can carry on; adds a "Continue the Deep scan" button.</summary>
         public Action Resume { get; set; }
 
-        /// <summary>Recovered files mustn't go back onto the scanned drive. Images and snapshots don't have that limit.</summary>
+        /// <summary>
+        /// Recovered files mustn't go back onto the scanned drive, nor onto any drive on a whole disk that was scanned.
+        /// Images and snapshots don't have that limit.
+        /// </summary>
         private bool OnScannedDrive(string folder)
         {
+            if (_scannedDisk >= 0 && Disks.IsOnDisk(folder, _scannedDisk)) return true;
             if (_drive == null || _drive.Length != 2 || _drive[1] != ':' || _volume is SnapshotVolume) return false;
             return Drives.IsOnDrive(folder, _drive);
         }
@@ -687,7 +694,7 @@ namespace Kudurescue.Views
                 }
             }
             catch (Exception ex) when (ex is ArgumentException || ex is IOException) { }
-            var other = Drives.List().Where(d => d.Size > 0 && d.Letter != _drive).OrderByDescending(d => d.Free).FirstOrDefault();
+            var other = Drives.List().Where(d => d.Size > 0 && d.Letter != _drive && !OnScannedDrive(d.Root)).OrderByDescending(d => d.Free).FirstOrDefault();
             return other == null ? string.Empty : Path.Combine(other.Root, "KUDURESCUE", name);
         }
 
@@ -709,6 +716,7 @@ namespace Kudurescue.Views
                 try
                 {
                     if (!Path.IsPathRooted(dest)) problem = "Enter a full folder path, like F:\\Recovered.";
+                    else if (_scannedDisk >= 0 && Disks.IsOnDisk(dest, _scannedDisk)) problem = "That folder is on the disk being scanned: saving there could overwrite the files you're recovering.";
                     else if (OnScannedDrive(dest)) problem = $"{_drive} can't be chosen: saving there could overwrite the files you're recovering.";
                 }
                 catch (ArgumentException) { problem = "That folder name isn't valid."; }

@@ -17,6 +17,7 @@ namespace Kudurescue
         /// KUDURESCUE.exe --scan D: --deep   the same with a Deep scan
         /// KUDURESCUE.exe --drive D:\     open with D: chosen (the drive right-click menu)
         /// KUDURESCUE.exe --open scan.kudurescue   open a saved scan
+        /// KUDURESCUE.exe --disks         open the list of drives with no letter (used after restarting as administrator)
         /// KUDURESCUE.exe --register-shell | --unregister   used by the installer
         /// KUDURESCUE.exe --self-test     automated checks for the build
         /// </summary>
@@ -46,7 +47,8 @@ namespace Kudurescue
             }
             var deep = args.Any(a => string.Equals(a, "--deep", StringComparison.OrdinalIgnoreCase));
             var open = Value("--open") ?? args.FirstOrDefault(a => a.EndsWith(SavedScan.Extension, StringComparison.OrdinalIgnoreCase));
-            return app.Run(Value("--scan"), deep, Value("--drive"), open);
+            var disks = args.Any(a => string.Equals(a, "--disks", StringComparison.OrdinalIgnoreCase));
+            return app.Run(Value("--scan"), deep, Value("--drive"), open, disks);
         }
     }
 
@@ -56,7 +58,7 @@ namespace Kudurescue
         public static App Instance => (App)Current;
 
         /// <summary>Starts the app, scanning or opening what was given.</summary>
-        public int Run(string scanDrive, bool deep, string drive, string savedScan)
+        public int Run(string scanDrive, bool deep, string drive, string savedScan, bool disks = false)
         {
             Startup += (s, e) =>
             {
@@ -68,6 +70,7 @@ namespace Kudurescue
                 if (!string.IsNullOrEmpty(scanDrive)) main.StartScanFromCommandLine(scanDrive, deep);
                 else if (!string.IsNullOrEmpty(savedScan)) main.OpenSavedScan(savedScan);
                 else if (!string.IsNullOrEmpty(drive)) main.ChooseDrive(drive);
+                else if (disks) main.OpenDisk();
             };
             return Run();
         }

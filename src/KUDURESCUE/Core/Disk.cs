@@ -94,7 +94,15 @@ namespace Kudurescue.Core
         public static VolumeDevice Open(string drive)
         {
             var letter = DriveLetter(drive);
-            var path = @"\\.\" + letter + ":";
+            return OpenPath(@"\\.\" + letter + ":", $"Drive {letter}:", () => new DriveInfo(letter + ":").TotalSize);
+        }
+
+        /// <summary>
+        /// Opens a whole disk (\\.\PhysicalDrive2) or a drive by its Windows path, to read only. Used for drives with no
+        /// letter, such as a memory card formatted on a Mac. Throws UnauthorizedAccessException without administrator rights.
+        /// </summary>
+        public static VolumeDevice OpenPath(string path, string name, Func<long> guessLength = null)
+        {
             var handle = Native.CreateFile(path, Native.GENERIC_READ, Native.FILE_SHARE_READ | Native.FILE_SHARE_WRITE | Native.FILE_SHARE_DELETE,
                 IntPtr.Zero, Native.OPEN_EXISTING, 0, IntPtr.Zero);
             if (handle.IsInvalid)
@@ -102,11 +110,11 @@ namespace Kudurescue.Core
                 var error = Marshal.GetLastWin32Error();
                 handle.Dispose();
                 if (error == 5) throw new UnauthorizedAccessException("Reading a drive directly needs administrator rights.");
-                throw new IOException($"Drive {letter}: can't be opened: {new Win32Exception(error).Message}");
+                throw new IOException($"{name} can't be opened: {new Win32Exception(error).Message}");
             }
 
             // Without this, Windows refuses to read the last sectors of a partition beyond the end the file system
-            // declares, which drive copies and Deep scan need. It only widens what may be read.
+            // declares, which drive copies and Deep scan need. It only widens what may be read (whole disks don't need it).
             Native.DeviceIoControl(handle, Native.FSCTL_ALLOW_EXTENDED_DASD_IO, null, 0, null, 0, out _, IntPtr.Zero);
 
             var sectorSize = 512;
@@ -123,10 +131,11 @@ namespace Kudurescue.Core
                 length = BitConverter.ToInt64(lengthInfo, 0);
             if (length <= 0)
             {
-                try { length = new DriveInfo(letter + ":").TotalSize; }
-                catch { length = long.MaxValue / 2; }
+                try { length = guessLength?.Invoke() ?? 0; }
+                catch { length = 0; }
+                if (length <= 0) length = long.MaxValue / 2;
             }
-            return new VolumeDevice(handle, $"Drive {letter}:", length, sectorSize);
+            return new VolumeDevice(handle, name, length, sectorSize);
         }
 
         /// <summary>The letter of a drive, from a path like "D:\".</summary>
@@ -209,6 +218,8 @@ namespace Kudurescue.Core
         public const uint IOCTL_DISK_GET_LENGTH_INFO = 0x0007405C;
         public const uint IOCTL_STORAGE_QUERY_PROPERTY = 0x002D1400;
         public const uint FSCTL_ALLOW_EXTENDED_DASD_IO = 0x00090083;
+        public const uint IOCTL_DISK_GET_DRIVE_GEOMETRY_EX = 0x000700A0;
+        public const uint IOCTL_VOLUME_GET_VOLUME_DISK_EXTENTS = 0x00560000;
 
         /// <summary>Opens a file or drive.</summary>
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]

@@ -29,3 +29,6 @@ Thumbs.db
 
 # Editors
 .vscode/
+
+# Test samples downloaded by the tests
+samples-cache/

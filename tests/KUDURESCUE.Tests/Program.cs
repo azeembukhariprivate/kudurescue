@@ -10,7 +10,7 @@ using Kudurescue.Core;
 namespace Kudurescue.Tests
 {
     /// <summary>A tiny test runner: each check prints PASS or FAIL, and the exit code is the number of failures.</summary>
-    internal static class Program
+    internal static partial class Program
     {
         /// <summary>How many checks failed.</summary>
         private static int _failures;
@@ -43,6 +43,10 @@ namespace Kudurescue.Tests
                 Run("Recognises file types", RecognisesTypes);
                 Run("Deep scan: finds files by their contents", DeepScanFindsFiles);
                 Run("Deep scan: only free space on a readable drive", DeepScanFreeSpace);
+                Run("Mac OS Extended: a drive made on a Mac", HfsFromAMac);
+                Run("Mac OS Extended: deleted files from the journal and old catalog pieces", HfsDeletedFiles);
+                Run("Mac OS Extended: Deep scan looks in the free space", HfsDeepScan);
+                Run("Images: Mac partitions, and APFS left to Deep scan", MacPartitions);
                 Run("Images: partitions (MBR and GPT)", ImagePartitions);
                 Run("Images: fixed and dynamic VHD", VhdFiles);
                 Run("Images: copying a drive", CopiesDrive);

@@ -393,3 +393,22 @@ Not supported	Not supported
 {0} snapshots	{0} لقطات
 {0} file	{0} ملف
 {0} files	{0} ملفات
+{0} can't be opened: {1}	تعذّر فتح {0}: {1}
+no drive letter	بلا حرف محرك
+Windows is on it	Windows عليه
+Disk {0}	القرص {0}
+This drive isn't formatted as Mac OS Extended.	هذا المحرك غير مهيأ بنظام Mac OS Extended.
+The start of this Mac OS Extended drive is damaged.	بداية محرك Mac OS Extended هذا تالفة.
+This Mac OS Extended drive's list of files can't be found.	تعذّر العثور على قائمة ملفات محرك Mac OS Extended هذا.
+This Mac OS Extended drive's list of files is damaged.	قائمة ملفات محرك Mac OS Extended هذا تالفة.
+This file was stored in many pieces and where the last ones were is no longer known, so its end is missing.	كان هذا الملف محفوظًا في قطع كثيرة ولم يعد معروفًا أين كانت آخرها، لذا نهايته مفقودة.
+APFS (Mac)	APFS (Mac)
+Mac OS Extended (case-sensitive)	Mac OS Extended (يميّز الأحرف الكبيرة والصغيرة)
+Mac OS Extended	Mac OS Extended
+This drive uses APFS, the format Macs have used since 2017. Its deleted files can be found with Deep scan, which looks for them by what's inside them.	يستخدم هذا المحرك APFS، وهو تنسيق أجهزة Mac منذ 2017. يمكن العثور على ملفاته المحذوفة بالفحص العميق، الذي يبحث عنها حسب محتواها.
+Drives with no letter…	محركات بلا حرف…
+Reading a drive with no letter needs administrator rights. Restart KUDURESCUE as administrator?	قراءة محرك بلا حرف تحتاج إلى صلاحيات المسؤول. هل تريد إعادة تشغيل KUDURESCUE كمسؤول؟
+No disks were found.	لم يُعثر على أي قرص.
+Drives with no letter	محركات بلا حرف
+Memory cards and USB sticks formatted on a Mac or a camera may get no letter in Windows. Choose the disk; if it has several partitions, you'll choose one next.	بطاقات الذاكرة وذواكر USB المهيأة على Mac أو كاميرا قد لا تحصل على حرف في Windows. اختر القرص؛ وإن كان فيه عدة أقسام فستختار أحدها بعد ذلك.
+That folder is on the disk being scanned: saving there could overwrite the files you're recovering.	هذا المجلد على القرص الجاري فحصه: الحفظ فيه قد يكتب فوق الملفات التي تستعيدها.

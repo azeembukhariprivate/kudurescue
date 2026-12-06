@@ -222,9 +222,11 @@ namespace Kudurescue.Core
         /// <summary>The kinds of image file in the open window.</summary>
         public const string FileFilter = "Drive images (*.img; *.dd; *.raw; *.bin; *.vhd)|*.img;*.dd;*.raw;*.bin;*.vhd;*.ima|All files|*.*";
 
-        /// <summary>Opens an image file as a device.</summary>
+        /// <summary>Opens an image file as a device, or a whole disk (\\.\PhysicalDrive2, administrator rights needed).</summary>
         public static IBlockDevice OpenFile(string path)
         {
+            var disk = Disks.NumberOf(path);
+            if (disk >= 0) return VolumeDevice.OpenPath(Disks.PathOf(disk), Disks.NameOf(disk));
             if (string.Equals(Path.GetExtension(path), ".vhdx", StringComparison.OrdinalIgnoreCase))
                 throw new InvalidDataException("VHDX files aren't supported yet. Double-click the file to attach it in Windows, then scan its drive letter.");
             return VhdDevice.IsVhd(path) ? (IBlockDevice)VhdDevice.Open(path) : new ImageDevice(path);
@@ -234,7 +236,7 @@ namespace Kudurescue.Core
         public static List<ImagePart> Partitions(IBlockDevice device)
         {
             var parts = new List<ImagePart>();
-            var sector = Read(device, 0, 512);
+            var sector = Read(device, 0, 2048);
             var own = FormatOf(sector);
             if (own != null)
             {
@@ -243,7 +245,7 @@ namespace Kudurescue.Core
             }
             if (sector.Length < 512 || sector[510] != 0x55 || sector[511] != 0xAA) return parts;
 
-            var entries = new List<(long Start, long Length)>();
+            var entries = new List<(long Start, long Length, string Label)>();
             var gpt = Read(device, 512, 512);
             if (gpt.Length == 512 && Encoding.ASCII.GetString(gpt, 0, 8) == "EFI PART")
             {
@@ -258,7 +260,8 @@ namespace Kudurescue.Core
                     if (table.Skip(e).Take(16).All(b => b == 0)) continue;
                     var first = BitConverter.ToInt64(table, e + 32);
                     var last = BitConverter.ToInt64(table, e + 40);
-                    if (first > 0 && last >= first) entries.Add((first * 512, (last - first + 1) * 512));
+                    var label = Encoding.Unicode.GetString(table, e + 56, Math.Min(72, size - 56)).TrimEnd('\0').Trim();
+                    if (first > 0 && last >= first) entries.Add((first * 512, (last - first + 1) * 512, label.Length > 0 ? label : null));
                 }
             }
             else
@@ -281,30 +284,33 @@ namespace Kudurescue.Core
                                 Mbr(ebr, ebrLba, extendedBase == 0 ? start : extendedBase, depth + 1);
                             continue;
                         }
-                        entries.Add(((baseLba + start) * 512, (long)count * 512));
+                        entries.Add(((baseLba + start) * 512, (long)count * 512, null));
                     }
                 }
                 Mbr(sector, 0, 0, 0);
             }
 
             var index = 1;
-            foreach (var (start, length) in entries.OrderBy(e => e.Start))
+            foreach (var (start, length, label) in entries.OrderBy(e => e.Start))
             {
                 if (start >= device.Length) continue;
-                var boot = Read(device, start, 512);
+                var boot = Read(device, start, 2048);
                 parts.Add(new ImagePart
                 {
                     Index = index++,
                     Offset = start,
                     Length = Math.Min(length, device.Length - start),
                     Format = FormatOf(boot) ?? "Unknown",
-                    Label = null
+                    Label = label
                 });
             }
             return parts;
         }
 
-        /// <summary>A partition's file system from its first sector.</summary>
+        /// <summary>The name of APFS, which only Deep scan can look through.</summary>
+        public const string Apfs = "APFS (Mac)";
+
+        /// <summary>A partition's file system from its first sectors.</summary>
         private static string FormatOf(byte[] boot)
         {
             if (boot.Length < 512) return null;
@@ -312,6 +318,8 @@ namespace Kudurescue.Core
             if (oem == "NTFS    ") return "NTFS";
             if (oem == "EXFAT   ") return "exFAT";
             if (oem == "-FVE-FS-") return "BitLocker";
+            if (HfsPlusVolume.Looks(boot)) return boot[1025] == (byte)'X' ? "Mac OS Extended (case-sensitive)" : "Mac OS Extended";
+            if (HfsPlusVolume.LooksApfs(boot)) return Apfs;
             if (FatBoot.Looks(boot))
             {
                 try { return "FAT" + FatBoot.Parse(boot).Type; }

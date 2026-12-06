@@ -393,3 +393,22 @@ Not supported	Not supported
 {0} snapshots	{0} captures
 {0} file	{0} fichier
 {0} files	{0} fichiers
+{0} can't be opened: {1}	Impossible d'ouvrir {0} : {1}
+no drive letter	sans lettre de lecteur
+Windows is on it	Windows est dessus
+Disk {0}	Disque {0}
+This drive isn't formatted as Mac OS Extended.	Ce lecteur n'est pas formaté en Mac OS Extended.
+The start of this Mac OS Extended drive is damaged.	Le début de ce lecteur Mac OS Extended est abîmé.
+This Mac OS Extended drive's list of files can't be found.	La liste des fichiers de ce lecteur Mac OS Extended est introuvable.
+This Mac OS Extended drive's list of files is damaged.	La liste des fichiers de ce lecteur Mac OS Extended est abîmée.
+This file was stored in many pieces and where the last ones were is no longer known, so its end is missing.	Ce fichier était enregistré en de nombreux morceaux et on ne sait plus où étaient les derniers, donc sa fin manque.
+APFS (Mac)	APFS (Mac)
+Mac OS Extended (case-sensitive)	Mac OS Extended (sensible à la casse)
+Mac OS Extended	Mac OS Extended
+This drive uses APFS, the format Macs have used since 2017. Its deleted files can be found with Deep scan, which looks for them by what's inside them.	Ce lecteur utilise APFS, le format des Mac depuis 2017. Ses fichiers supprimés peuvent être retrouvés avec l'Analyse approfondie, qui les cherche d'après leur contenu.
+Drives with no letter…	Lecteurs sans lettre…
+Reading a drive with no letter needs administrator rights. Restart KUDURESCUE as administrator?	Lire un lecteur sans lettre demande les droits d'administrateur. Redémarrer KUDURESCUE en tant qu'administrateur ?
+No disks were found.	Aucun disque n'a été trouvé.
+Drives with no letter	Lecteurs sans lettre
+Memory cards and USB sticks formatted on a Mac or a camera may get no letter in Windows. Choose the disk; if it has several partitions, you'll choose one next.	Les cartes mémoire et clés USB formatées sur un Mac ou un appareil photo n'ont parfois pas de lettre dans Windows. Choisissez le disque ; s'il a plusieurs partitions, vous en choisirez une ensuite.
+That folder is on the disk being scanned: saving there could overwrite the files you're recovering.	Ce dossier est sur le disque analysé : y enregistrer pourrait écraser les fichiers que vous récupérez.
