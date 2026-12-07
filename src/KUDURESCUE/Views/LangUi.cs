@@ -50,27 +50,12 @@ namespace Kudurescue.Views
         {
             get
             {
-                try
-                {
-                    using (var key = Registry.CurrentUser.OpenSubKey(KeyPath))
-                        return key?.GetValue(ValueName) as string ?? string.Empty;
-                }
-                catch (Exception ex) when (ex is System.Security.SecurityException || ex is UnauthorizedAccessException || ex is System.IO.IOException)
-                {
-                    return string.Empty;
-                }
+                return SettingsStore.Get(KeyPath, ValueName) ?? string.Empty;
             }
             set
             {
-                try
-                {
-                    using (var key = Registry.CurrentUser.CreateSubKey(KeyPath))
-                        key?.SetValue(ValueName, value ?? string.Empty);
-                }
-                catch (Exception ex) when (ex is System.Security.SecurityException || ex is UnauthorizedAccessException || ex is System.IO.IOException)
-                {
-                    // The choice isn't kept; the app goes on in the language it has.
-                }
+                // Kept in the registry, or next to a portable copy (the choice isn't kept when neither can be written).
+                SettingsStore.Set(KeyPath, ValueName, value ?? string.Empty);
             }
         }
 

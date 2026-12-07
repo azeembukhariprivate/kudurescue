@@ -76,7 +76,7 @@ The sooner you scan, and the less you use the drive in the meantime, the better 
 **[Download the installer](https://github.com/azeembukhariprivate/kudurescue/releases/latest/download/KUDURESCUE-setup.exe)** (`KUDURESCUE-setup.exe`, always the latest version), or get any of these from the [Releases page](https://github.com/azeembukhariprivate/kudurescue/releases/latest):
 
 - `KUDURESCUE-x.y.z-setup.exe` installs KUDURESCUE for your Windows account.
-- `KUDURESCUE-x.y.z-portable.zip` runs without installing: unzip it anywhere and open `KUDURESCUE.exe`.
+- `KUDURESCUE-x.y.z-portable.zip` runs without installing: unzip it anywhere (a USB stick, say) and open `KUDURESCUE.exe`. It keeps its settings and everything it saves in a `Data` folder next to it, so nothing is left on the PC. The first time, it brings along the settings and files KUDURESCUE already has on that PC. (Delete `KUDURESCUE.portable` to have it use Windows' usual places instead.)
 
 **Tip:** if you're about to recover files, install or unzip KUDURESCUE on a **different drive** from the one the files were on, so it can't overwrite them.
 

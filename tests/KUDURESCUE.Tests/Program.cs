@@ -27,6 +27,7 @@ namespace Kudurescue.Tests
             try
             {
                 Run("In other languages", LangTests.Run);
+                Run("Portable mode: settings and files next to the app", PortableTests.Run);
                 Run("Decodes runlists", DecodesRunlists);
                 Run("Reads the boot sector", ReadsBootSector);
                 Run("Applies fixups and spots torn records", Fixups);

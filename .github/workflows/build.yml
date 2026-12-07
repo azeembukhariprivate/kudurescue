@@ -127,7 +127,10 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force artifacts | Out-Null
-          Compress-Archive -Path out/KUDURESCUE/* -DestinationPath "artifacts/KUDURESCUE-${{ steps.ver.outputs.version }}-portable.zip"
+          # The marker file makes the portable copy keep its settings and files in a Data folder beside it.
+          Copy-Item -Recurse out/KUDURESCUE "$env:RUNNER_TEMP/portable"
+          Set-Content "$env:RUNNER_TEMP/portable/KUDURESCUE.portable" "KUDURESCUE keeps its settings and files in the Data folder next to it. Delete this file to keep them in Windows' usual places instead."
+          Compress-Archive -Path "$env:RUNNER_TEMP/portable/*" -DestinationPath "artifacts/KUDURESCUE-${{ steps.ver.outputs.version }}-portable.zip"
 
       - name: Make installer
         shell: pwsh

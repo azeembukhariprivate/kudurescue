@@ -1,5 +1,5 @@
 # Shared code copied from https://github.com/azeembukhariprivate/kudu-common by its sync.py.
-commit 86370ce640752df8b93db653481b341d024c682b
+commit 7931e6ac5b282efb817dbea71a93febc40434868
 folder src/KUDURESCUE
 - Views/Dialogs.cs
 - Views/LangUi.cs
@@ -10,6 +10,7 @@ folder src/KUDURESCUE
 - Core/Args.cs
 - Core/Lang.cs
 - Core/LangCommon.cs
+- Core/Portable.cs
 - Core/Scripting.cs
 - Core/ThemeManager.cs
 - Core/Unelevated.cs
