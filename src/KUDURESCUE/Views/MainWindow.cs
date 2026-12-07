@@ -404,27 +404,8 @@ namespace Kudurescue.Views
             _timer.Start();
         }
 
-        /// <summary>Deep scan searches the free space when the format can be read, otherwise the whole drive. Never a locked BitLocker drive.</summary>
-        private static IVolume OpenDeep(IBlockDevice device)
-        {
-            try
-            {
-                var sector = new byte[Math.Max(512, device.SectorSize)];
-                device.Read(0, sector, 0, sector.Length);
-                if (NtfsBoot.IsBitLocker(sector))
-                    throw new InvalidDataException("This drive is locked with BitLocker. Unlock it in File Explorer first, then try again.");
-                IVolume inner = null;
-                try { inner = Volumes.Open(device, false); }
-                catch (InvalidDataException) { }
-                catch (IOException) { }
-                return new DeepVolume(device, inner);
-            }
-            catch
-            {
-                device.Dispose();
-                throw;
-            }
-        }
+        /// <summary>Deep scan searches the free space when the format can be read, otherwise the whole drive (Core's DeepVolume.Open).</summary>
+        private static IVolume OpenDeep(IBlockDevice device) => DeepVolume.Open(device);
 
         /// <summary>The scan page's texts: title, percent, time taken and left, records read, totals.</summary>
         private TextBlock _scanTitle, _percent, _elapsed, _left, _records, _total, _chanceLine;

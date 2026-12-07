@@ -65,6 +65,21 @@ out\KUDURESCUE\KUDURESCUE.exe --self-test        (Windows only; needs administra
   an image (`DriveImages.OpenFile` knows disk paths, `VolumeDevice.OpenPath`). When a whole disk is scanned, no folder on
   any of its drives can be saved to (`Disks.IsOnDisk`, `ResultsView` `_scannedDisk`; unknown local places count as on it).
 
+## Command line for scripts (1.8)
+
+`Core/Commands.cs`: `--drives` (`Drives.List`, `Disks.List`); `--find <drive, image or saved scan>` (`--deep`, `--kind`,
+`--name` (a part or a * ? pattern, `NamePattern`), `--partition` (asked for when an image or disk holds several),
+`--csv`, `--save`) runs a `QuickScan` to the end and lists `ChanceText`, size, deleted day and path; `--recover ... --to`
+(`--partial`, `--no-folders`) runs `Recovery.Run` on the files that can come back (from a saved scan when given: its
+fingerprint must match, Previous Versions scans are left to the window). Drives and disks need administrator rights
+(`NeedAdmin`). `NotOnTheDrive` refuses `--to`, `--csv` and `--save` on the drive or disk being read, first from the
+command line itself (`Named`, before anything is opened), then from what was opened. `DeepVolume.Open` (moved from the
+window) is shared. Exit 0 found/all recovered, 1 none/some not, 2 wrong command line, 3 couldn't. The window's own
+`--scan`, `--open`, `--drive`, `--disks` are untouched. Built on the shared `ScriptArgs`/`ScriptOutput` (kudu-common's
+`Core/Scripting.cs`); `Program.Main` runs it first, with `Commands.Polish = Repaired.Polish`. `cli/` is kudu-common's
+console helper, built in the workflow as `KUDURESCUE.com` and tried from PowerShell and a batch file. Output stays in
+English.
+
 ## Other languages (1.4)
 
 The shared `Lang`/`LangUi` (kudu-common) put each window into the chosen language as it's shown. The results list is drawn

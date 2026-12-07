@@ -41,6 +41,7 @@
 - **Save and open scans**: save what a scan found to a `.kudurescue` file and open it later to recover more, without scanning again. A Deep scan that was stopped carries on from where it got to.
 - **Right-click a drive** in File Explorer → *Recover deleted files with KUDURESCUE* (optional, chosen when installing or in Settings).
 - **Pick what you want**: the original folder tree, search, filters by type (photos, videos, documents, music, archives, email, design, data and code, programs and disks) and by chance, sorting, and a preview before recovering: photos, text files, a still picture from videos, the first page of PDFs, the words in Word, Excel and PowerPoint files, and the name, singer and length of music. Previews read the file in place and never write anything.
+- **For scripts**: `kudurescue --find` and `kudurescue --recover` look for deleted files and bring them back from a batch file or PowerShell, without opening a window (see below).
 - **In your language**: English, Malayalam (മലയാളം), Hindi (हिन्दी), Tamil (தமிழ்), Spanish, French, German and Arabic (with the windows mirrored for right-to-left). KUDURESCUE starts in the same language as Windows when it has it; choose another in Settings.
 - **Safe by design**:
   - The drive being rescued is opened **read-only**; nothing on it is ever changed.
@@ -81,9 +82,37 @@ The sooner you scan, and the less you use the drive in the meantime, the better 
 
 Requires Windows 10 or 11 (the .NET Framework 4.8 it uses is already part of Windows).
 
+## Command line, for scripts
+
+`KUDURESCUE.com`, next to `KUDURESCUE.exe`, runs commands without opening a window, prints what it finds and ends with
+an exit code, so it works in batch files and PowerShell scripts. In a console, typing `kudurescue` in its folder finds
+it first (installed: `"%LOCALAPPDATA%\Programs\KUDURESCUE\kudurescue"`). Reading a drive needs a console opened as
+administrator; drive images don't.
+
+```
+kudurescue --drives                                           the drives and disks, with their format and size
+kudurescue --find D:                                          the deleted files on D:, and how likely each is to come back
+kudurescue --find D: --kind photos --csv F:\found.csv         only photos, and the list saved for Excel
+kudurescue --find card.img --deep --save F:\card.kudurescue   also by contents, in an image; the scan saved
+kudurescue --recover D: --to F:\Recovered                     every file that can come back whole, to F:
+kudurescue --recover D: --to F:\Docs --name *.docx --partial  Word files, partly whole ones too
+kudurescue --recover F:\card.kudurescue --to F:\Back          from a saved scan, without scanning again
+kudurescue --help                                             every option
+```
+
+A drive is written like `D:`; an image is a `.img`, `.dd`, `.raw`, `.bin` or `.vhd` file, or `\\.\PhysicalDrive2` for a
+drive with no letter (`--partition` picks the partition when there are several). `--kind` takes photos, videos,
+documents, music, archives, email, design, data, programs and other; `--name` a part of a name or a pattern like
+`*.jpg`, several with `;`. `--recover` refuses a folder on the drive being read (or on the disk, for a whole disk) before
+anything is opened, never replaces a file already there, and leaves out files that are only partly there unless
+`--partial` is given; `--no-folders` puts everything in one folder. The exit code is 0 when files were found (`--find`)
+or all were recovered (`--recover`), 1 when none were found or some couldn't be recovered, 2 when the command line was
+wrong and 3 when it couldn't be done (no administrator rights, say). What it prints is in English, whatever language
+KUDURESCUE is in, so scripts can read it.
+
 ## Administrator rights
 
-Reading a drive directly needs administrator rights. KUDURESCUE starts normally and asks Windows for them only when you start a scan. Copying a drive, opening a drive with no letter, opening a saved scan of a drive and looking for Previous Versions need them too. Showing the Recycle Bin and opening drive images don't.
+Reading a drive directly needs administrator rights. KUDURESCUE starts normally and asks Windows for them only when you start a scan. Copying a drive, opening a drive with no letter, opening a saved scan of a drive and looking for Previous Versions need them too. Showing the Recycle Bin and opening drive images don't. The same goes for the command line: `--find` and `--recover` on a drive need a console opened as administrator.
 
 ## Privacy
 

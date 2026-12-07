@@ -19,11 +19,19 @@ namespace Kudurescue
         /// KUDURESCUE.exe --open scan.kudurescue   open a saved scan
         /// KUDURESCUE.exe --disks         open the list of drives with no letter (used after restarting as administrator)
         /// KUDURESCUE.exe --register-shell | --unregister   used by the installer
+        /// KUDURESCUE.exe --find D: | --recover D: --to F:\x | --drives   commands for scripts, no window (--help lists them)
         /// KUDURESCUE.exe --self-test     automated checks for the build
         /// </summary>
         [STAThread]
         public static int Main(string[] args)
         {
+            // Commands for scripts: no window (Core/Commands.cs; --help lists them).
+            if (Commands.IsScript(args))
+            {
+                Commands.Polish = Repaired.Polish;
+                return Commands.Run(args);
+            }
+
             var app = new App();
             if (args.Any(a => string.Equals(a, "--self-test", StringComparison.OrdinalIgnoreCase))) return app.RunSelfTest();
 

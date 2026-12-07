@@ -57,6 +57,7 @@ namespace Kudurescue.Tests
                 Run("Recovery makes a repaired copy next to a partly whole file", RepairedCopy);
                 Run("Previews: music details and the words in Office files", () => PreviewTests.Run(Check));
                 Run("Previews read files in place, as recovery would", ReadsInPlace);
+                Run("Commands for scripts: find, recover, saved scans", ScriptCommands);
             }
             finally
             {

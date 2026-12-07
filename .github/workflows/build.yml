@@ -52,7 +52,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { Write-Host "kudu-common has no commit $sha"; exit 1 }
           python "$env:RUNNER_TEMP/kudu-common/sync.py" --check .
           if ($LASTEXITCODE -ne 0) { exit 1 }
-          git -C "$env:RUNNER_TEMP/kudu-common" diff --quiet $sha origin/main -- shared
+          git -C "$env:RUNNER_TEMP/kudu-common" diff --quiet $sha origin/main -- shared cli
           if ($LASTEXITCODE -ne 0) { Write-Host "::warning::kudu-common has newer shared code than this app; run its sync.py." }
           $global:LASTEXITCODE = 0
 
@@ -63,6 +63,38 @@ jobs:
       - name: Build
         shell: pwsh
         run: dotnet build src/KUDURESCUE/KUDURESCUE.csproj -c Release "-p:Version=${{ steps.ver.outputs.version }}" -o out/KUDURESCUE
+
+      - name: Build the console helper (KUDURESCUE.com, for the command line)
+        shell: pwsh
+        run: |
+          dotnet build cli/KuduCli.csproj -c Release -o "$env:RUNNER_TEMP/cli"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Copy-Item "$env:RUNNER_TEMP/cli/KuduCli.exe" out/KUDURESCUE/KUDURESCUE.com
+
+      - name: Try the command line (from PowerShell and a batch file)
+        shell: pwsh
+        run: |
+          $d = "$env:RUNNER_TEMP/cmdline"
+          New-Item -ItemType Directory -Force $d | Out-Null
+          $com = (Resolve-Path out/KUDURESCUE/KUDURESCUE.com).Path
+          function Expect($code, $what) { if ($LASTEXITCODE -ne $code) { Write-Host "::error::$what (exit code $LASTEXITCODE, expected $code)"; exit 1 } }
+          $out = & $com --drives
+          Expect 0 "listing the drives"
+          Write-Host ($out -join "`n")
+          if (-not ($out -match "^C:\s")) { Write-Host "::error::C: isn't listed"; exit 1 }
+          & $com --recover C: --to C:\Recovered 2>$null
+          Expect 2 "never to the drive being read"
+          if (Test-Path C:\Recovered) { Write-Host "::error::a folder was made on the drive being read"; exit 1 }
+          & $com --find "$d/none.img" 2>$null
+          Expect 2 "an image that isn't there"
+          $out = & $com --help
+          Expect 0 "help"
+          if ($out[0] -notmatch "^KUDURESCUE \d") { Write-Host "::error::help starts with: $($out[0])"; exit 1 }
+          Set-Content "$d/try.cmd" "@cd /d `"$((Resolve-Path out/KUDURESCUE).Path)`"`r`n@kudurescue --drives`r`n@exit /b %errorlevel%"
+          $out = cmd /c "$d/try.cmd"
+          Expect 0 "from a batch file"
+          Write-Host "The command line works: $($out[0])"
+          exit 0
 
       - name: Self-test the app (real recovery from a test VHD, every screen, both themes)
         shell: pwsh

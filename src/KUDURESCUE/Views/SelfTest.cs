@@ -52,6 +52,7 @@ namespace Kudurescue.Views
             Step("Write files, then delete them", WriteAndDelete);
             Step("Quick scan finds the deleted files", ScanFindsFiles);
             Step("Recover files byte for byte", RecoverFiles);
+            Step("Commands for scripts (kudurescue --drives, --find, --recover)", ScriptRound);
             Step("Drive image: copy the drive, open the copy, recover", ImageRound);
             Step("VHD files with a partition table (fixed and dynamic)", () => { VhdRound("fixed"); VhdRound("expandable"); });
             Step("Saved scan: save, open, recover", SavedRound);
@@ -584,6 +585,32 @@ namespace Kudurescue.Views
                 Expect(File.Exists(path), pair.Key + " recovered");
                 Expect(File.ReadAllBytes(path).SequenceEqual(pair.Value), pair.Key + " identical");
             }
+        }
+
+        /// <summary>The commands for scripts on the test drive: list, find, refuse the drive itself, recover.</summary>
+        private static void ScriptRound()
+        {
+            (int Code, string Output) Script(params string[] args)
+            {
+                var output = new StringWriter();
+                ScriptOutput.Capture = output;
+                try { return (Commands.Run(args), output.ToString()); }
+                finally { ScriptOutput.Capture = null; }
+            }
+            var drives = Script("--drives");
+            Expect(drives.Code == 0 && drives.Output.Contains(_drive + " "), "--drives lists the test drive: " + drives.Output);
+            var find = Script("--find", _drive, "--name", "*.bin;IMG_4021.JPG");
+            Note(find.Output.Trim());
+            Expect(find.Code == 0 && find.Output.Contains(@"Photos\2026\Goa trip\IMG_4021.JPG") && find.Output.Contains(@"Fragments\a.bin"), "--find lists them");
+            var onDrive = Path.Combine(_drive + "\\", "Recovered here");
+            var refused = Script("--recover", _drive, "--to", onDrive);
+            Expect(refused.Code == ScriptExit.WrongUse && !Directory.Exists(onDrive), "--recover never writes to the drive being read: " + refused.Output);
+            var dest = Path.Combine(_temp, "from-script");
+            var recover = Script("--recover", _drive, "--to", dest, "--name", "*.bin;IMG_4021.JPG");
+            Note(recover.Output.Trim());
+            Expect(recover.Code == 0, "--recover: exit code 0, got " + recover.Code);
+            foreach (var relative in new[] { @"Photos\2026\Goa trip\IMG_4021.JPG", @"Fragments\a.bin", @"Fragments\b.bin" })
+                Expect(File.Exists(Path.Combine(dest, relative)) && File.ReadAllBytes(Path.Combine(dest, relative)).SequenceEqual(Expected[relative]), relative + " recovered by the command");
         }
 
         /// <summary>The Recycle Bin's files are found and recovered.</summary>

@@ -70,6 +70,31 @@ namespace Kudurescue.Core
         /// <summary>The free space, once worked out.</summary>
         private FreeMap _free;
 
+        /// <summary>
+        /// A deep scan that searches the free space when the format can be read, otherwise the whole drive. Never a locked
+        /// BitLocker drive. The device is closed if it can't be opened.
+        /// </summary>
+        public static DeepVolume Open(IBlockDevice device)
+        {
+            try
+            {
+                var sector = new byte[Math.Max(512, device.SectorSize)];
+                device.Read(0, sector, 0, sector.Length);
+                if (NtfsBoot.IsBitLocker(sector))
+                    throw new InvalidDataException("This drive is locked with BitLocker. Unlock it in File Explorer first, then try again.");
+                IVolume inner = null;
+                try { inner = Volumes.Open(device, false); }
+                catch (InvalidDataException) { }
+                catch (IOException) { }
+                return new DeepVolume(device, inner);
+            }
+            catch
+            {
+                device.Dispose();
+                throw;
+            }
+        }
+
         /// <summary>A deep scan of a drive (of the free space when the file system is known).</summary>
         public DeepVolume(IBlockDevice device, IVolume inner, bool ownsDevice = true)
         {
