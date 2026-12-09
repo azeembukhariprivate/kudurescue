@@ -7,16 +7,30 @@ on:
   pull_request:
   workflow_dispatch:
 
+# The build runs with a read-only token; only the release job below may change the repository.
 permissions:
-  contents: write
+  contents: read
+
+# One build at a time per branch, so two quick pushes can't both make the same release. A pull request's older
+# build is stopped when a newer one starts.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: windows-latest
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      new: ${{ steps.rel.outputs.new }}
 
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          # Nothing in the build needs to push, so the token isn't left in the copy for later steps to find.
+          persist-credentials: false
 
       - name: Work out the version
         id: ver
@@ -148,29 +162,50 @@ jobs:
           name: KUDURESCUE-${{ steps.ver.outputs.version }}
           path: artifacts/*
 
-      - name: Add a copy of the installer without the version in its name
-        if: github.ref_type == 'tag' || steps.rel.outputs.new == 'true'
+  release:
+    # Publishing needs a token that may change the repository, so it has a job of its own that only handles the
+    # files the build made.
+    needs: build
+    if: github.ref_type == 'tag' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - name: Get the build files
         shell: pwsh
-        run: Copy-Item "artifacts/KUDURESCUE-${{ steps.ver.outputs.version }}-setup.exe" "artifacts/KUDURESCUE-setup.exe"
+        run: |
+          gh run download $env:GITHUB_RUN_ID --name "KUDURESCUE-$env:VERSION" --dir artifacts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($f in "KUDURESCUE-$env:VERSION-setup.exe", "KUDURESCUE-$env:VERSION-portable.zip") {
+            if (-not (Test-Path "artifacts/$f")) { Write-Host "::error::$f is missing from the build files"; exit 1 }
+          }
+          Get-ChildItem artifacts | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: Add a copy of the installer without the version in its name
+        if: github.ref_type == 'tag' || needs.build.outputs.new == 'true'
+        shell: pwsh
+        run: Copy-Item "artifacts/KUDURESCUE-$env:VERSION-setup.exe" "artifacts/KUDURESCUE-setup.exe"
 
       - name: Publish GitHub release
-        if: github.ref_type == 'tag' || steps.rel.outputs.new == 'true'
+        if: github.ref_type == 'tag' || needs.build.outputs.new == 'true'
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          $tag = "v${{ steps.ver.outputs.version }}"
+          $tag = "v$env:VERSION"
           $files = (Get-ChildItem artifacts/*).FullName
           gh release view $tag 2>$null | Out-Null
           if ($LASTEXITCODE -eq 0) { gh release upload $tag $files --clobber }
-          else { gh release create $tag $files --target "${{ github.sha }}" --title "KUDURESCUE ${{ steps.ver.outputs.version }}" --generate-notes }
+          else { gh release create $tag $files --target $env:GITHUB_SHA --title "KUDURESCUE $env:VERSION" --generate-notes }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Give the latest release a copy of the installer without the version in its name
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.rel.outputs.new != 'true'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build.outputs.new != 'true'
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           # The README's download button links to releases/latest/download/KUDURESCUE-setup.exe.
           $json = gh release view --json tagName,assets 2>$null
